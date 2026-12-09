@@ -140,10 +140,10 @@ def main():
                                   act_log10_first_over_last_p90=float(ahi)))
             mm, ll, hh = utils.band(lg)
             ma, lla, hha = utils.band(la)
-            for l in range(L):
-                layer_rows.append(dict(arch=name, L=L, layer=l + 1, log10_grad_mean=mm[l], log10_grad_p10=ll[l],
-                                       log10_grad_p90=hh[l], log10_actgrad_input_mean=ma[l],
-                                       log10_actgrad_input_p10=lla[l], log10_actgrad_input_p90=hha[l]))
+            layer_rows.append(utils.table(dict(arch=name, L=L), layer=np.arange(1, L + 1),
+                                          log10_grad_mean=mm, log10_grad_p10=ll, log10_grad_p90=hh,
+                                          log10_actgrad_input_mean=ma, log10_actgrad_input_p10=lla,
+                                          log10_actgrad_input_p90=hha))
             with utils.Timer(f"  jacobian spectrum {name} L={L}"):
                 sp = jac_spectrum(name, L, a.seeds, a.seed * 7 + L, a.jac_n, a.jac_bn_n, a.jac_bn_batch)
             ex = sp.exponents.numpy()
@@ -190,9 +190,8 @@ def main():
         for L in a.Ls:
             ex = EX[("Pre-LN residual", L)]
             ms, cv, r = (ex[k].mean(0) for k in ("stream_ms", "stream_centred_var", "branch_over_stream"))
-            for i in range(L):
-                pre_rows.append(dict(L=L, layer=i + 1, stream_ms_before=float(ms[i]),
-                                     stream_centred_var_before=float(cv[i]), branch_over_stream=float(r[i])))
+            pre_rows.append(utils.table(dict(L=L), layer=np.arange(1, L + 1), stream_ms_before=ms[:L],
+                                        stream_centred_var_before=cv[:L], branch_over_stream=r[:L]))
         utils.write_csv(out / "preln_stream.csv", pre_rows)
 
     figures.plot_exp05(out)

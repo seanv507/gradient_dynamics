@@ -138,10 +138,10 @@ def main():
             cons = rec["cons"][:, e_i]
             cons_rows.append(dict(N=N, eps=eps, init="balanced", lr=lr, cons_initial=float(cons[0].max()),
                                   cons_max_change=float(np.abs(cons - cons[0]).max())))
-        for k in range(0, len(t), max(1, len(t) // 400)):
-            for e_i, eps in enumerate(a.eps):
-                curve_rows.append(dict(init="balanced", N=N, eps=eps, t=t[k], loss=float(rec["loss"][k, e_i]),
-                                       **{f"u{m + 1}": float(rec["modes"][k, e_i, m]) for m in range(k_modes)}))
+        k = np.arange(0, len(t), max(1, len(t) // 400))
+        for e_i, eps in enumerate(a.eps):
+            curve_rows.append(utils.table(dict(init="balanced", N=N, eps=eps), t=t[k], loss=rec["loss"][k, e_i],
+                                          **{f"u{m + 1}": rec["modes"][k, e_i, m] for m in range(k_modes)}))
 
         # random Gaussian small init, same lr
         Wr = saxe.gaussian_small_init(n, N, [a.random_eps], generator=g)
@@ -151,14 +151,13 @@ def main():
                                                               >= 0.99 * np.asarray(a.s)).all()))
         runs[("random", N)] = (recr, lr)
         tr_ = recr["t"]
-        for k in range(0, len(tr_), max(1, len(tr_) // 400)):
-            curve_rows.append(dict(init="random", N=N, eps=a.random_eps, t=tr_[k], loss=float(recr["loss"][k, 0]),
-                                   **{f"u{m + 1}": float(recr["sv"][k, 0, m]) for m in range(k_modes)}))
+        k = np.arange(0, len(tr_), max(1, len(tr_) // 400))
+        curve_rows.append(utils.table(dict(init="random", N=N, eps=a.random_eps), t=tr_[k], loss=recr["loss"][k, 0],
+                                      **{f"u{m + 1}": recr["sv"][k, 0, m] for m in range(k_modes)}))
         cons = recr["cons"][:, 0]
         if cons.shape[-1] > 0:
             rel = np.abs(cons - cons[0]).max(-1) / cons[0].max()
-            for k in range(0, len(tr_), max(1, len(tr_) // 400)):
-                cons_series.append(dict(N=N, t=float(tr_[k]), rel_change=float(rel[k])))
+            cons_series.append(utils.table(dict(N=N), t=tr_[k], rel_change=rel[k]))
         cons_rows.append(dict(N=N, eps=a.random_eps, init="random", lr=lr,
                               cons_initial=float(np.abs(cons[0]).max()),
                               cons_max_change=float(np.abs(cons - cons[0]).max()),

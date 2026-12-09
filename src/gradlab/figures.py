@@ -8,6 +8,7 @@ because Altair takes DataFrames (Polars natively, no pandas needed) but not nump
 
 from __future__ import annotations
 
+import json
 import math
 from pathlib import Path
 
@@ -46,6 +47,12 @@ def _logscale(values, pad=1.15):
     v = np.asarray(values, dtype=float)
     v = v[np.isfinite(v) & (v > 0)]
     return alt.Scale(type="log", nice=False, domain=[float(v.min()) / pad, float(v.max()) * pad])
+
+
+def _args(out: Path, name: str = "meta.json") -> dict:
+    """The command-line arguments an experiment saved next to its CSVs ({} if absent)."""
+    p = Path(out) / name
+    return json.loads(p.read_text())["args"] if p.exists() else {}
 
 
 def _f(col):
@@ -171,11 +178,7 @@ def plot_exp02(out: Path) -> None:
 def plot_exp03(out: Path) -> None:
     out = Path(out)
     ns = _read(out, "norm_stats.csv")
-    n = 256
-    meta = out / "summary.json"
-    if meta.exists():
-        import json
-        n = json.load(open(meta))["args"]["n"]
+    n = _args(out, "summary.json").get("n", 256)
     Ls = ns["L"].unique().sort().to_numpy()
     Lf = np.geomspace(Ls.min(), Ls.max(), 80)
     rows = []
@@ -294,9 +297,9 @@ def plot_exp04(out: Path) -> None:
 
     # (b) plateau time vs eps
     bal = pt.filter(pl.col("init").is_null() | (pl.col("init") == "")) if "init" in pt.columns else pt
-    bal = bal.filter(pl.col("no_plateau") == False)  # noqa: E712
-    meas = bal.filter(pl.col("censored") == False).select("N", "eps", "s", pl.col("t_half_measured").alias("t"))  # noqa
-    cens = bal.filter(pl.col("censored") == True).select("N", "eps", "s", pl.col("tmax").alias("t"))  # noqa
+    bal = bal.filter(~pl.col("no_plateau"))
+    meas = bal.filter(~pl.col("censored")).select("N", "eps", "s", pl.col("t_half_measured").alias("t"))
+    cens = bal.filter(pl.col("censored")).select("N", "eps", "s", pl.col("tmax").alias("t"))
     eps_f = np.geomspace(float(bal["eps"].min()) * 0.8, 1.0, 60)
     rows = []
     for N in sorted(bal["N"].unique().to_list()):
@@ -389,12 +392,8 @@ def plot_exp05(out: Path) -> None:
     gr = _read(out, "grad_ratio.csv")
     archs = gr["arch"].unique(maintain_order=True).to_list()
     color, sd = _arch_style(archs)
-    meta = out / "meta.json"
-    sub = ""
-    if meta.exists():
-        import json
-        m = json.load(open(meta))["args"]
-        sub = f"n={m['n']}, batch {m['batch']}, {m['seeds']} inits, loss: {m.get('loss', 'mse')}"
+    m = _args(out)
+    sub = f"n={m['n']}, batch {m['batch']}, {m['seeds']} inits, loss: {m.get('loss', 'mse')}" if m else ""
 
     for L in sorted(gl["L"].unique().to_list()):
         d = gl.filter(pl.col("L") == L).with_columns((pl.col("layer") - 1).alias("input_index"))
@@ -441,7 +440,7 @@ def plot_exp05(out: Path) -> None:
             x=xs, y=alt.Y("rate_mean:Q", title="backward growth rate of log ||dL/dh_l|| per layer")),
     ).properties(width=420, height=280, title=[
         "Exp 5c: tanh order-to-chaos transition",
-        "dots: measured (L=50, fit over l >= L/4); line: mean field 0.5 log chi_1(q*); red: chi_1 = 1"])
+        f"dots: measured (L={m.get('tanh_L', 50)}, fit over l >= L/4); line: mean field 0.5 log chi_1(q*); red: chi_1 = 1"])
     _save(chart, out, "exp05c_tanh_transition")
 
     js = _read(out, "jacobian_spread.csv")
@@ -532,7 +531,7 @@ def plot_exp06(out: Path) -> None:
                          title=f"L = {L}: " + ("zoom on the top of the spectrum" if zoom else "full spectrum (nulls dropped)")))
         rows.append(alt.hconcat(*parts))
     _save(alt.vconcat(*rows).properties(title=[
-        "Exp 6a: exponents of normalized linear nets (n = 256) vs the shifted plain spectrum (gray)",
+        f"Exp 6a: exponents of normalized linear nets (n = {_args(out).get('n', 256)}) vs the shifted plain spectrum (gray)",
         "(A) document: lambda_{k+1} - lambda_1;  (B) exact at finite L: lambda_{k+1} - (1/L) log||J x||"]),
         out, "exp06a_spectra")
 
@@ -540,7 +539,7 @@ def plot_exp06(out: Path) -> None:
     palette = {"plain": "#555555", "scalar norm": "#1f77b4", "LayerNorm": "#d62728", "BatchNorm": "#2ca02c"}
     for corr, name, title in (
             (False, "exp06b_rank_collapse",
-             ["Exp 6b: rank collapse, i.i.d. Gaussian inputs (batch 64)",
+             [f"Exp 6b: rank collapse, i.i.d. Gaussian inputs (batch {_args(out).get('batch', 64)})",
               "plain lies exactly under scalar norm: a scalar rescaling does not change directions"]),
             (True, "exp06c_correlated_inputs",
              ["Exp 6c: strongly correlated inputs (|cos| ~ 0.96), plain vs BatchNorm",

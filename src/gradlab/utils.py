@@ -1,15 +1,15 @@
-"""Small shared helpers: seeding, devices, argparse, CSV and plotting conveniences."""
+"""Small shared helpers: seeding, devices, argparse, tables and CSV/JSON output."""
 
 from __future__ import annotations
 
 import argparse
-import csv
 import json
 import random
 import time
 from pathlib import Path
 
 import numpy as np
+import polars as pl
 import torch
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -60,18 +60,34 @@ def outdir(path: str) -> Path:
     return p
 
 
-def write_csv(path: Path, rows: list[dict]) -> None:
+def table(const: dict | None = None, **columns) -> pl.DataFrame:
+    """One block of a long-format table.
+
+    ``columns`` are equal-length arrays (numpy, torch on the CPU, or lists), one value per row: a spectrum
+    index, a layer, a time step. ``const`` holds the configuration that produced them (n, L, init, ...), which
+    is repeated on every row and placed first. Build one block per configuration and pass the list to
+    ``write_csv``, which concatenates them once.
+    """
+    df = pl.DataFrame({k: np.asarray(v) for k, v in columns.items()})
+    return df.select(*[pl.lit(v).alias(k) for k, v in (const or {}).items()], pl.all())
+
+
+def to_frame(rows: pl.DataFrame | list[pl.DataFrame] | list[dict]) -> pl.DataFrame:
+    """A DataFrame from a frame, a list of frames (from ``table``), or a list of row dicts (one row per
+    configuration, for summary tables). Columns missing from some parts are filled with nulls."""
+    if isinstance(rows, pl.DataFrame):
+        return rows
     if not rows:
-        return
-    keys = list(rows[0].keys())
-    for r in rows[1:]:
-        for k in r:
-            if k not in keys:
-                keys.append(k)
-    with open(path, "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=keys)
-        w.writeheader()
-        w.writerows(rows)
+        return pl.DataFrame()
+    if isinstance(rows[0], pl.DataFrame):
+        return pl.concat(rows, how="diagonal_relaxed")
+    return pl.from_dicts(rows, infer_schema_length=None)
+
+
+def write_csv(path: Path, rows: pl.DataFrame | list[pl.DataFrame] | list[dict]) -> None:
+    df = to_frame(rows)
+    if not df.is_empty():
+        df.write_csv(path)
 
 
 def write_json(path: Path, obj) -> None:
@@ -95,5 +111,3 @@ class Timer:
 
     def __exit__(self, *exc):
         print(f"[{self.label}] {time.time() - self.t:.1f}s", flush=True)
-
-

@@ -117,9 +117,8 @@ def spectra_part(a, out):
             th = theory(alpha) + 0.5 * math.log(s2) if kind == "gaussian" else np.zeros(n)
             nw = newman(n) + 0.5 * math.log(s2) if kind == "gaussian" else np.zeros(n)
             label = f"gaussian s2={s2:g}" if kind == "gaussian" else "orthogonal"
-            for i in range(n):
-                rows.append(dict(n=n, L=L, init=label, index=i + 1, alpha=alpha[i], exp_mean=m[i], exp_p10=lo[i],
-                                 exp_p90=hi[i], theory=th[i], newman=nw[i]))
+            rows.append(utils.table(dict(n=n, L=L, init=label), index=np.arange(1, n + 1), alpha=alpha,
+                                    exp_mean=m, exp_p10=lo, exp_p90=hi, theory=th, newman=nw))
             if kind == "gaussian" and s2 == 1.0:
                 # deviation from theory over the bulk (alpha <= 0.9) and over everything
                 bulk = alpha <= 0.9
@@ -163,8 +162,8 @@ def main():
                                    drift_theory=(math.log(s2) - 1.0 / n) if kind == "gaussian" else 0.0,
                                    var_logn2_at_L=var_L,
                                    var_theory=2.0 * a.traj_L / n if kind == "gaussian" else 0.0))
-            for d in range(0, a.traj_L + 1, max(1, a.traj_L // 100)):
-                traj_rows.append(dict(n=n, init=label, depth=d, mean=m[d], p10=lo[d], p90=hi[d]))
+            d = np.arange(0, a.traj_L + 1, max(1, a.traj_L // 100))
+            traj_rows.append(utils.table(dict(n=n, init=label), depth=d, mean=m[d], p10=lo[d], p90=hi[d]))
     utils.write_csv(out / "trajectories.csv", traj_rows)
     utils.write_csv(out / "drift.csv", drift_rows)
     if not a.only_traj:

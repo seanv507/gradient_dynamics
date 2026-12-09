@@ -27,6 +27,7 @@ from __future__ import annotations
 import math
 
 import numpy as np
+import polars as pl
 import torch
 
 from gradlab import figures, init, nets, products, utils
@@ -126,11 +127,9 @@ def representations(n, L, B, S, seed, kind, inputs="iid"):
     return er, mc
 
 
-def _num(v):
-    try:
-        return float(v)
-    except ValueError:
-        return v
+def _fit(v, k):
+    """``v`` truncated or NaN-padded to length ``k``."""
+    return np.concatenate([v[:k], np.full(max(0, k - len(v)), math.nan)])
 
 
 def main():
@@ -139,9 +138,7 @@ def main():
     n = a.n
 
     if a.skip_spectra:
-        import csv
-        spec_rows = [{k: _num(v) for k, v in r.items()} for r in csv.DictReader(open(out / "spectra.csv"))]
-        summ = [{k: _num(v) for k, v in r.items()} for r in csv.DictReader(open(out / "spectra_summary.csv"))]
+        summ = pl.read_csv(out / "spectra_summary.csv").to_dicts()
     else:
         spec_rows, summ = [], []
         res = {}
@@ -180,15 +177,14 @@ def main():
                                  plain_top=float(lam[:, 0].mean()), max_direction_mismatch=max_angle))
                 mb, lob, hib = utils.band(body)
                 mp, mpB = pred.mean(0), predB.mean(0)
-                for i in range(body.shape[1]):
-                    spec_rows.append(dict(L=L, variant=name, index=i + 1, exp_mean=mb[i], exp_p10=lob[i],
-                                          exp_p90=hib[i], predicted_A=mp[i] if i < len(mp) else math.nan,
-                                          predicted_B=mpB[i] if i < len(mpB) else math.nan))
+                nb = body.shape[1]
+                spec_rows.append(utils.table(dict(L=L, variant=name), index=np.arange(1, nb + 1), exp_mean=mb,
+                                             exp_p10=lob, exp_p90=hib, predicted_A=_fit(mp, nb),
+                                             predicted_B=_fit(mpB, nb)))
             for name in ("plain", "centred plain"):
                 m_, lo_, hi_ = utils.band(sp[name].exponents.numpy())
-                for i in range(n):
-                    spec_rows.append(dict(L=L, variant=name, index=i + 1, exp_mean=m_[i], exp_p10=lo_[i],
-                                          exp_p90=hi_[i]))
+                spec_rows.append(utils.table(dict(L=L, variant=name), index=np.arange(1, n + 1), exp_mean=m_,
+                                             exp_p10=lo_, exp_p90=hi_))
         utils.write_csv(out / "spectra.csv", spec_rows)
         utils.write_csv(out / "spectra_summary.csv", summ)
 
@@ -202,21 +198,23 @@ def main():
         for kind, inputs, label, mult in jobs:
             with utils.Timer(f"representations n={nr} {label}"):
                 er, mc = representations(nr, a.rank_L, a.batch, a.seeds, a.seed * mult + nr, kind, inputs)
-            for l in range(0, a.rank_L + 1, max(1, a.rank_L // 50)):
-                rep_rows.append(dict(n=nr, kind=label, depth=l, erank_mean=er[:, l].mean(),
-                                     erank_p10=np.percentile(er[:, l], 10), erank_p90=np.percentile(er[:, l], 90),
-                                     abscos_mean=mc[:, l].mean(), abscos_p10=np.percentile(mc[:, l], 10),
-                                     abscos_p90=np.percentile(mc[:, l], 90)))
-    utils.write_csv(out / "representations.csv", rep_rows)
+            d = np.arange(0, a.rank_L + 1, max(1, a.rank_L // 50))
+            em, elo, ehi = utils.band(er[:, d])
+            cm_, clo, chi = utils.band(mc[:, d])
+            rep_rows.append(utils.table(dict(n=nr, kind=label), depth=d, erank_mean=em, erank_p10=elo,
+                                        erank_p90=ehi, abscos_mean=cm_, abscos_p10=clo, abscos_p90=chi))
+    reps = utils.to_frame(rep_rows)
+    utils.write_csv(out / "representations.csv", reps)
     utils.write_json(out / "meta.json", dict(args=vars(a)))
     figures.plot_exp06(out)
 
     for r in summ:
         print(r)
-    for nr in a.rank_ns:
-        for kind in kinds + ["plain (correlated inputs)", "BatchNorm (correlated inputs)"]:
-            last = [r for r in rep_rows if r["n"] == nr and r["kind"] == kind][-1]
-            print(f"n={nr} {kind:12s} depth {last['depth']}: erank {last['erank_mean']:.2f}  |cos| {last['abscos_mean']:.3f}")
+    deepest = (reps.lazy().filter(pl.col("depth") == pl.col("depth").max())
+               .select("n", "kind", "depth", pl.col("erank_mean").round(2), pl.col("abscos_mean").round(3))
+               .collect())
+    with pl.Config(tbl_rows=-1, tbl_hide_dataframe_shape=True):
+        print(deepest)
 
 
 if __name__ == "__main__":

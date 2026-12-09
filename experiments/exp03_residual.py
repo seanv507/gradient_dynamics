@@ -152,6 +152,7 @@ def main():
 
     # spectra for c/L
     spec_rows, spec = [], {}
+    idx, alpha = np.arange(1, n + 1), (np.arange(n) + 0.5) / n
     for branch in ("gaussian", "orthogonal"):
         for c in a.cs:
             for L in a.spec_Ls:
@@ -166,9 +167,8 @@ def main():
                     np.save(cache, s)
                 spec[(branch, c, L)] = s
                 m, lo, hi = utils.band(s)
-                for i in range(n):
-                    spec_rows.append(dict(branch=branch, c=c, L=L, index=i + 1, alpha=(i + 0.5) / n,
-                                          logsv_mean=m[i], logsv_p10=lo[i], logsv_p90=hi[i]))
+                spec_rows.append(utils.table(dict(branch=branch, c=c, L=L), index=idx, alpha=alpha,
+                                             logsv_mean=m, logsv_p10=lo, logsv_p90=hi))
     # Lyapunov spectrum for constant scaling at the smallest L (explodes, so use the QR routine)
     lyap_const = {}
     for c in a.cs:
@@ -179,9 +179,8 @@ def main():
                                                         generator=utils.layer_generator(seed, l)))
         lyap_const[c] = products.lyapunov_spectrum(fn, L).log_sv.numpy()
         m, lo, hi = utils.band(lyap_const[c])
-        for i in range(n):
-            spec_rows.append(dict(branch="gaussian-const", c=c, L=L, index=i + 1, alpha=(i + 0.5) / n,
-                                  logsv_mean=m[i], logsv_p10=lo[i], logsv_p90=hi[i]))
+        spec_rows.append(utils.table(dict(branch="gaussian-const", c=c, L=L), index=idx, alpha=alpha,
+                                     logsv_mean=m, logsv_p10=lo, logsv_p90=hi))
     utils.write_csv(out / "spectra.csv", spec_rows)
 
     spec_summary = []
