@@ -1,0 +1,22 @@
+[spectra L=50] 242.4s
+[spectra L=200] 590.6s
+[representations n=64 plain] 7.3s
+[representations n=64 scalar norm] 20.5s
+[representations n=64 LayerNorm] 16.2s
+[representations n=64 BatchNorm] 15.2s
+[representations n=256 plain] 65.4s
+[representations n=256 scalar norm] 69.7s
+[representations n=256 LayerNorm] 99.1s
+[representations n=256 BatchNorm] 75.1s
+{'L': 50, 'variant': 'scalar norm', 'seeds': 20, 'nulls_min': 1, 'nulls_max': 1, 'top_normalized_exponent': 0.044481967517800695, 'frac_seeds_top_exponent_positive': 1.0, 'A_max_abs_diff': 0.07100714005505235, 'A_rms_diff': 0.04563293815101817, 'B_max_abs_diff': 0.019253065614295295, 'B_rms_diff': 0.002478921673489165, 'realised_drift': -0.002278988174726633, 'top_gap_lambda1_minus_lambda2': 0.006267810392729655, 'plain_top': 0.042685962340050426, 'max_direction_mismatch': 6.661338147750939e-16}
+{'L': 50, 'variant': 'LayerNorm', 'seeds': 20, 'nulls_min': 2, 'nulls_max': 2, 'top_normalized_exponent': 0.04437573276798703, 'frac_seeds_top_exponent_positive': 1.0, 'A_max_abs_diff': 0.06551883459621399, 'A_rms_diff': 0.04619210859959192, 'B_max_abs_diff': 0.021052422358322165, 'B_rms_diff': 0.0025547297932730795, 'realised_drift': -0.004766380907496705, 'top_gap_lambda1_minus_lambda2': 0.006267810392729655, 'plain_top': 0.042685962340050426, 'max_direction_mismatch': 6.661338147750939e-16}
+{'L': 200, 'variant': 'scalar norm', 'seeds': 20, 'nulls_min': 1, 'nulls_max': 1, 'top_normalized_exponent': 0.011807221801718535, 'frac_seeds_top_exponent_positive': 1.0, 'A_max_abs_diff': 0.028201901176515772, 'A_rms_diff': 0.014887546613997436, 'B_max_abs_diff': 0.006560284081817632, 'B_rms_diff': 0.0007886759591651631, 'realised_drift': -0.0025073848718609034, 'top_gap_lambda1_minus_lambda2': 0.004171248331500174, 'plain_top': 0.011848890517504752, 'max_direction_mismatch': 6.661338147750939e-16}
+{'L': 200, 'variant': 'LayerNorm', 'seeds': 20, 'nulls_min': 2, 'nulls_max': 2, 'top_normalized_exponent': 0.01226641332530455, 'frac_seeds_top_exponent_positive': 1.0, 'A_max_abs_diff': 0.027319015092006176, 'A_rms_diff': 0.01462539791313353, 'B_max_abs_diff': 0.006000244882701884, 'B_rms_diff': 0.0008166792995649031, 'realised_drift': -0.0048345308451436045, 'top_gap_lambda1_minus_lambda2': 0.004171248331500174, 'plain_top': 0.011848890517504752, 'max_direction_mismatch': 6.661338147750939e-16}
+n=64 plain        depth 200: erank 2.32  |cos| 0.804
+n=64 scalar norm  depth 200: erank 2.32  |cos| 0.804
+n=64 LayerNorm    depth 200: erank 2.18  |cos| 0.828
+n=64 BatchNorm    depth 200: erank 11.69  |cos| 0.278
+n=256 plain        depth 200: erank 5.87  |cos| 0.585
+n=256 scalar norm  depth 200: erank 5.87  |cos| 0.585
+n=256 LayerNorm    depth 200: erank 5.82  |cos| 0.565
+n=256 BatchNorm    depth 200: erank 25.95  |cos| 0.177

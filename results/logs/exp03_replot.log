@@ -1,0 +1,62 @@
+norm stats on cuda/float32, spectra on cpu/float64
+orthogonal cross-check: {'L': 200, 'c': 1.0, 'real_haar_mean': 0.9809221719060883, 'real_haar_var': 0.018146717740258785, 'matrix_free_mean': 0.9907086327272498, 'matrix_free_var': 0.015198367045958488, 'real_seeds': 100, 'free_seeds': 2000}
+gaussian   const c=0.1  L=   10  log mean=    0.957 (theory     0.953)  var=0.0135 (theory 0.0136, 4c/n=0.0016)
+gaussian   const c=0.1  L=   50  log mean=    4.763 (theory     4.766)  var=0.0699 (theory 0.0678, 4c/n=0.0016)
+gaussian   const c=0.1  L=  200  log mean=   19.025 (theory    19.062)  var=0.2745 (theory 0.2712, 4c/n=0.0016)
+gaussian   const c=0.1  L= 1000  log mean=   95.307 (theory    95.310)  var=1.4481 (theory 1.3559, 4c/n=0.0016)
+gaussian   const c=0.5  L=   10  log mean=    4.028 (theory     4.055)  var=0.0471 (theory 0.0434, 4c/n=0.0078)
+gaussian   const c=0.5  L=   50  log mean=   20.267 (theory    20.273)  var=0.2072 (theory 0.2170, 4c/n=0.0078)
+gaussian   const c=0.5  L=  200  log mean=   81.162 (theory    81.093)  var=0.8464 (theory 0.8681, 4c/n=0.0078)
+gaussian   const c=0.5  L= 1000  log mean=  405.195 (theory   405.465)  var=4.1933 (theory 4.3403, 4c/n=0.0078)
+gaussian   const c=1    L=   10  log mean=    6.938 (theory     6.931)  var=0.0648 (theory 0.0586, 4c/n=0.0156)
+gaussian   const c=1    L=   50  log mean=   34.611 (theory    34.657)  var=0.2603 (theory 0.2930, 4c/n=0.0156)
+gaussian   const c=1    L=  200  log mean=  138.686 (theory   138.629)  var=1.3177 (theory 1.1719, 4c/n=0.0156)
+gaussian   const c=1    L= 1000  log mean=  692.625 (theory   693.147)  var=5.8394 (theory 5.8594, 4c/n=0.0156)
+gaussian   1/L   c=0.1  L=   10  log mean=    0.099 (theory     0.100)  var=0.0016 (theory 0.0015, 4c/n=0.0016)
+gaussian   1/L   c=0.1  L=   50  log mean=    0.098 (theory     0.100)  var=0.0016 (theory 0.0016, 4c/n=0.0016)
+gaussian   1/L   c=0.1  L=  200  log mean=    0.101 (theory     0.100)  var=0.0018 (theory 0.0016, 4c/n=0.0016)
+gaussian   1/L   c=0.1  L= 1000  log mean=    0.098 (theory     0.100)  var=0.0014 (theory 0.0016, 4c/n=0.0016)
+gaussian   1/L   c=0.5  L=   10  log mean=    0.484 (theory     0.488)  var=0.0081 (theory 0.0073, 4c/n=0.0078)
+gaussian   1/L   c=0.5  L=   50  log mean=    0.491 (theory     0.498)  var=0.0073 (theory 0.0077, 4c/n=0.0078)
+gaussian   1/L   c=0.5  L=  200  log mean=    0.503 (theory     0.499)  var=0.0079 (theory 0.0078, 4c/n=0.0078)
+gaussian   1/L   c=0.5  L= 1000  log mean=    0.495 (theory     0.500)  var=0.0078 (theory 0.0078, 4c/n=0.0078)
+gaussian   1/L   c=1    L=   10  log mean=    0.952 (theory     0.953)  var=0.0145 (theory 0.0136, 4c/n=0.0156)
+gaussian   1/L   c=1    L=   50  log mean=    0.987 (theory     0.990)  var=0.0155 (theory 0.0152, 4c/n=0.0156)
+gaussian   1/L   c=1    L=  200  log mean=    1.002 (theory     0.998)  var=0.0154 (theory 0.0155, 4c/n=0.0156)
+gaussian   1/L   c=1    L= 1000  log mean=    0.996 (theory     1.000)  var=0.0149 (theory 0.0156, 4c/n=0.0156)
+orthogonal const c=0.1  L=   10  log mean=    0.960 (theory     0.953)  var=0.0130 (theory 0.0129, 4c/n=0.0016)
+orthogonal const c=0.1  L=   50  log mean=    4.737 (theory     4.766)  var=0.0667 (theory 0.0646, 4c/n=0.0016)
+orthogonal const c=0.1  L=  200  log mean=   19.042 (theory    19.062)  var=0.2516 (theory 0.2583, 4c/n=0.0016)
+orthogonal const c=0.1  L= 1000  log mean=   95.363 (theory    95.310)  var=1.3461 (theory 1.2913, 4c/n=0.0016)
+orthogonal const c=0.5  L=   10  log mean=    4.048 (theory     4.055)  var=0.0328 (theory 0.0347, 4c/n=0.0078)
+orthogonal const c=0.5  L=   50  log mean=   20.263 (theory    20.273)  var=0.1931 (theory 0.1736, 4c/n=0.0078)
+orthogonal const c=0.5  L=  200  log mean=   81.064 (theory    81.093)  var=0.7019 (theory 0.6944, 4c/n=0.0078)
+orthogonal const c=0.5  L= 1000  log mean=  405.458 (theory   405.465)  var=3.4343 (theory 3.4722, 4c/n=0.0078)
+orthogonal const c=1    L=   10  log mean=    6.929 (theory     6.931)  var=0.0367 (theory 0.0391, 4c/n=0.0156)
+orthogonal const c=1    L=   50  log mean=   34.661 (theory    34.657)  var=0.1853 (theory 0.1953, 4c/n=0.0156)
+orthogonal const c=1    L=  200  log mean=  138.632 (theory   138.629)  var=0.7438 (theory 0.7812, 4c/n=0.0156)
+orthogonal const c=1    L= 1000  log mean=  692.930 (theory   693.147)  var=3.7247 (theory 3.9062, 4c/n=0.0156)
+orthogonal 1/L   c=0.1  L=   10  log mean=    0.100 (theory     0.100)  var=0.0016 (theory 0.0015, 4c/n=0.0016)
+orthogonal 1/L   c=0.1  L=   50  log mean=    0.102 (theory     0.100)  var=0.0017 (theory 0.0016, 4c/n=0.0016)
+orthogonal 1/L   c=0.1  L=  200  log mean=    0.099 (theory     0.100)  var=0.0015 (theory 0.0016, 4c/n=0.0016)
+orthogonal 1/L   c=0.1  L= 1000  log mean=    0.098 (theory     0.100)  var=0.0016 (theory 0.0016, 4c/n=0.0016)
+orthogonal 1/L   c=0.5  L=   10  log mean=    0.483 (theory     0.488)  var=0.0064 (theory 0.0071, 4c/n=0.0078)
+orthogonal 1/L   c=0.5  L=   50  log mean=    0.496 (theory     0.498)  var=0.0079 (theory 0.0077, 4c/n=0.0078)
+orthogonal 1/L   c=0.5  L=  200  log mean=    0.495 (theory     0.499)  var=0.0076 (theory 0.0078, 4c/n=0.0078)
+orthogonal 1/L   c=0.5  L= 1000  log mean=    0.502 (theory     0.500)  var=0.0082 (theory 0.0078, 4c/n=0.0078)
+orthogonal 1/L   c=1    L=   10  log mean=    0.947 (theory     0.953)  var=0.0138 (theory 0.0129, 4c/n=0.0156)
+orthogonal 1/L   c=1    L=   50  log mean=    0.991 (theory     0.990)  var=0.0156 (theory 0.0150, 4c/n=0.0156)
+orthogonal 1/L   c=1    L=  200  log mean=    1.000 (theory     0.998)  var=0.0159 (theory 0.0155, 4c/n=0.0156)
+orthogonal 1/L   c=1    L= 1000  log mean=    0.991 (theory     1.000)  var=0.0151 (theory 0.0156, 4c/n=0.0156)
+{'branch': 'gaussian', 'c': 0.1, 'L': 50, 'mean_sq_sv': 1.1050563547387415, 'e_c': 1.1051709180756477, 'top_logsv': 0.4439694831080227, 'bottom_logsv': -0.4448821516641638, 'log10_cond': 0.3860233602122451}
+{'branch': 'gaussian', 'c': 0.1, 'L': 1000, 'mean_sq_sv': 1.105591586410015, 'e_c': 1.1051709180756477, 'top_logsv': 0.44483543786590757, 'bottom_logsv': -0.4449158386429787, 'log10_cond': 0.3864140696541837}
+{'branch': 'gaussian', 'c': 0.5, 'L': 50, 'mean_sq_sv': 1.6464016345993546, 'e_c': 1.6487212707001282, 'top_logsv': 1.0143537323027556, 'bottom_logsv': -1.0307151322454424, 'log10_cond': 0.8881621229854311}
+{'branch': 'gaussian', 'c': 0.5, 'L': 1000, 'mean_sq_sv': 1.6513211890557826, 'e_c': 1.6487212707001282, 'top_logsv': 1.0158113634006118, 'bottom_logsv': -1.024931763796428, 'log10_cond': 0.8862834791236602}
+{'branch': 'gaussian', 'c': 1.0, 'L': 50, 'mean_sq_sv': 2.6900061955191776, 'e_c': 2.718281828459045, 'top_logsv': 1.4801678199134676, 'bottom_logsv': -1.5288598956753918, 'log10_cond': 1.306804132774189}
+{'branch': 'gaussian', 'c': 1.0, 'L': 1000, 'mean_sq_sv': 2.727499704747366, 'e_c': 2.718281828459045, 'top_logsv': 1.5058091100238198, 'bottom_logsv': -1.5084728470642816, 'log10_cond': 1.3090860208638966}
+{'branch': 'orthogonal', 'c': 0.1, 'L': 50, 'mean_sq_sv': 1.105082610836377, 'e_c': 1.1051709180756477, 'top_logsv': 0.4412904733014164, 'bottom_logsv': -0.44432364738460334, 'log10_cond': 0.3846173257095388}
+{'branch': 'orthogonal', 'c': 0.1, 'L': 1000, 'mean_sq_sv': 1.1061487427854608, 'e_c': 1.1051709180756477, 'top_logsv': 0.4448534781096602, 'bottom_logsv': -0.44318647247850534, 'log10_cond': 0.38567085025007664}
+{'branch': 'orthogonal', 'c': 0.5, 'L': 50, 'mean_sq_sv': 1.6431506479401985, 'e_c': 1.6487212707001282, 'top_logsv': 1.0072921055885318, 'bottom_logsv': -1.0278317583906245, 'log10_cond': 0.8838430641157716}
+{'branch': 'orthogonal', 'c': 0.5, 'L': 1000, 'mean_sq_sv': 1.647623351831094, 'e_c': 1.6487212707001282, 'top_logsv': 1.017634882035804, 'bottom_logsv': -1.0238363038577967, 'log10_cond': 0.8865996709980785}
+{'branch': 'orthogonal', 'c': 1.0, 'L': 50, 'mean_sq_sv': 2.697426491547958, 'e_c': 2.718281828459045, 'top_logsv': 1.4709155249818124, 'bottom_logsv': -1.5137172097622666, 'log10_cond': 1.2962095272071656}
+{'branch': 'orthogonal', 'c': 1.0, 'L': 1000, 'mean_sq_sv': 2.7198455635109324, 'e_c': 2.718281828459045, 'top_logsv': 1.4967497612027425, 'bottom_logsv': -1.5109102949580606, 'log10_cond': 1.306210165831461}

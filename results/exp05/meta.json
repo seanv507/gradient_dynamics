@@ -1,0 +1,35 @@
+{
+  "args": {
+    "seed": 0,
+    "out": "/home/sean/projects/gradient_dynamics/results/exp05",
+    "quick": false,
+    "device": "auto",
+    "n": 256,
+    "Ls": [
+      10,
+      50,
+      200
+    ],
+    "batch": 128,
+    "seeds": 20,
+    "jac_n": 32,
+    "jac_bn_n": 16,
+    "jac_bn_batch": 16,
+    "tanh_sweep": [
+      0.5,
+      0.7,
+      0.8,
+      0.9,
+      1.0,
+      1.1,
+      1.25,
+      1.5,
+      2.0,
+      3.0,
+      4.0
+    ],
+    "tanh_L": 50,
+    "archs": null,
+    "loss": "linear"
+  }
+}

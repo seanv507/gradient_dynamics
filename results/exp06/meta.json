@@ -1,0 +1,21 @@
+{
+  "args": {
+    "seed": 0,
+    "out": "/home/sean/projects/gradient_dynamics/results/exp06",
+    "quick": false,
+    "device": "auto",
+    "n": 256,
+    "Ls": [
+      50,
+      200
+    ],
+    "seeds": 20,
+    "rank_ns": [
+      64,
+      256
+    ],
+    "rank_L": 200,
+    "batch": 64,
+    "skip_spectra": true
+  }
+}

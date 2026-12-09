@@ -1,0 +1,25 @@
+{
+  "args": {
+    "seed": 0,
+    "out": "/home/sean/projects/gradient_dynamics/results/exp02",
+    "quick": false,
+    "device": "auto",
+    "ns": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "ratios": [
+      0.0625,
+      0.125,
+      0.25,
+      0.5,
+      1,
+      2,
+      4
+    ],
+    "seeds": 1000,
+    "chunk_elems": 67108864
+  }
+}

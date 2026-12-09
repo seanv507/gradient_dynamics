@@ -1,0 +1,35 @@
+{
+  "args": {
+    "seed": 0,
+    "out": "/home/sean/projects/gradient_dynamics/results/exp01",
+    "quick": false,
+    "device": "auto",
+    "ns": [
+      64,
+      256,
+      1024
+    ],
+    "Ls": [
+      5,
+      20,
+      80
+    ],
+    "sigma2s": [
+      0.5,
+      1.0,
+      2.0
+    ],
+    "seeds": 20,
+    "orth_seeds": 3,
+    "extra_n": [
+      16
+    ],
+    "traj_seeds": 500,
+    "traj_L": 200,
+    "sweeps": "auto"
+  },
+  "sigma2_identity_max_err": 7.549516567451064e-15,
+  "argv": [
+    "experiments/exp01_lyapunov_spectrum.py"
+  ]
+}

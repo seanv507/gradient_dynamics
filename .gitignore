@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+# regenerable intermediate arrays (exp 3)
+results/exp03/cache/

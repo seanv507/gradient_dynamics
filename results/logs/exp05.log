@@ -1,0 +1,191 @@
+[linear s2=0.9 L=10] 4.4s
+[  jacobian spectrum linear s2=0.9 L=10] 2.3s
+[linear s2=0.9 L=50] 14.4s
+[  jacobian spectrum linear s2=0.9 L=50] 3.7s
+[linear s2=0.9 L=200] 55.0s
+[  jacobian spectrum linear s2=0.9 L=200] 11.7s
+[linear s2=1 L=10] 3.2s
+[  jacobian spectrum linear s2=1 L=10] 0.9s
+[linear s2=1 L=50] 14.0s
+[  jacobian spectrum linear s2=1 L=50] 2.9s
+[linear s2=1 L=200] 66.7s
+[  jacobian spectrum linear s2=1 L=200] 15.4s
+[linear s2=1.1 L=10] 4.0s
+[  jacobian spectrum linear s2=1.1 L=10] 0.7s
+[linear s2=1.1 L=50] 13.3s
+[  jacobian spectrum linear s2=1.1 L=50] 4.4s
+[linear s2=1.1 L=200] 72.9s
+[  jacobian spectrum linear s2=1.1 L=200] 19.3s
+[ReLU s2=1.8 L=10] 3.5s
+[  jacobian spectrum ReLU s2=1.8 L=10] 0.2s
+[ReLU s2=1.8 L=50] 19.4s
+[  jacobian spectrum ReLU s2=1.8 L=50] 3.0s
+[ReLU s2=1.8 L=200] 70.1s
+[  jacobian spectrum ReLU s2=1.8 L=200] 8.2s
+[ReLU s2=2 (He) L=10] 1.5s
+[  jacobian spectrum ReLU s2=2 (He) L=10] 0.5s
+[ReLU s2=2 (He) L=50] 7.7s
+[  jacobian spectrum ReLU s2=2 (He) L=50] 0.9s
+[ReLU s2=2 (He) L=200] 34.3s
+[  jacobian spectrum ReLU s2=2 (He) L=200] 6.2s
+[ReLU s2=2.2 L=10] 2.2s
+[  jacobian spectrum ReLU s2=2.2 L=10] 0.3s
+[ReLU s2=2.2 L=50] 8.0s
+[  jacobian spectrum ReLU s2=2.2 L=50] 1.6s
+[ReLU s2=2.2 L=200] 32.3s
+[  jacobian spectrum ReLU s2=2.2 L=200] 5.8s
+[tanh s2=0.8 L=10] 1.8s
+[  jacobian spectrum tanh s2=0.8 L=10] 0.5s
+[tanh s2=0.8 L=50] 7.1s
+[  jacobian spectrum tanh s2=0.8 L=50] 0.7s
+[tanh s2=0.8 L=200] 39.5s
+[  jacobian spectrum tanh s2=0.8 L=200] 9.5s
+[tanh s2=1 L=10] 3.4s
+[  jacobian spectrum tanh s2=1 L=10] 0.9s
+[tanh s2=1 L=50] 10.0s
+[  jacobian spectrum tanh s2=1 L=50] 1.4s
+[tanh s2=1 L=200] 41.6s
+[  jacobian spectrum tanh s2=1 L=200] 8.1s
+[tanh s2=1.5 L=10] 2.0s
+[  jacobian spectrum tanh s2=1.5 L=10] 0.7s
+[tanh s2=1.5 L=50] 14.0s
+[  jacobian spectrum tanh s2=1.5 L=50] 1.7s
+[tanh s2=1.5 L=200] 122.2s
+[  jacobian spectrum tanh s2=1.5 L=200] 28.0s
+[tanh s2=3 L=10] 5.0s
+[  jacobian spectrum tanh s2=3 L=10] 1.5s
+[tanh s2=3 L=50] 35.8s
+[  jacobian spectrum tanh s2=3 L=50] 7.1s
+[tanh s2=3 L=200] 146.0s
+[  jacobian spectrum tanh s2=3 L=200] 25.0s
+[residual const c=1 L=10] 6.9s
+[  jacobian spectrum residual const c=1 L=10] 1.6s
+[residual const c=1 L=50] 24.0s
+[  jacobian spectrum residual const c=1 L=50] 5.6s
+[residual const c=1 L=200] 87.9s
+[  jacobian spectrum residual const c=1 L=200] 18.6s
+[residual 1/L c=1 L=10] 4.7s
+[  jacobian spectrum residual 1/L c=1 L=10] 1.5s
+[residual 1/L c=1 L=50] 15.0s
+[  jacobian spectrum residual 1/L c=1 L=50] 5.9s
+[residual 1/L c=1 L=200] 74.6s
+[  jacobian spectrum residual 1/L c=1 L=200] 13.9s
+[Pre-LN residual L=10] 7.2s
+[  jacobian spectrum Pre-LN residual L=10] 0.9s
+[Pre-LN residual L=50] 8.1s
+[  jacobian spectrum Pre-LN residual L=50] 1.5s
+[Pre-LN residual L=200] 32.0s
+[  jacobian spectrum Pre-LN residual L=200] 2.9s
+[BN plain L=10] 0.7s
+[  jacobian spectrum BN plain L=10] 6.1s
+[BN plain L=50] 3.7s
+[  jacobian spectrum BN plain L=50] 10.0s
+[BN plain L=200] 19.0s
+[  jacobian spectrum BN plain L=200] 41.9s
+[BN residual L=10] 1.2s
+[  jacobian spectrum BN residual L=10] 5.3s
+[BN residual L=50] 4.1s
+[  jacobian spectrum BN residual L=50] 15.2s
+[BN residual L=200] 24.1s
+[  jacobian spectrum BN residual L=200] 42.7s
+linear s2=0.9        L=  10 log10 W first/last =     0.000 [-0.013, 0.012]  act first/last =    -0.204  overall log10||grad|| =    1.650 nonfinite=0
+linear s2=0.9        L=  50 log10 W first/last =     0.010 [-0.014, 0.038]  act first/last =    -1.124  overall log10||grad|| =    1.082 nonfinite=0
+linear s2=0.9        L= 200 log10 W first/last =    -0.007 [-0.069, 0.035]  act first/last =    -4.577  overall log10||grad|| =   -2.077 nonfinite=0
+linear s2=1          L=  10 log10 W first/last =     0.000 [-0.013, 0.012]  act first/last =     0.002  overall log10||grad|| =    1.856 nonfinite=0
+linear s2=1          L=  50 log10 W first/last =     0.010 [-0.014, 0.038]  act first/last =    -0.003  overall log10||grad|| =    2.203 nonfinite=0
+linear s2=1          L= 200 log10 W first/last =    -0.007 [-0.069, 0.035]  act first/last =    -0.025  overall log10||grad|| =    2.476 nonfinite=0
+linear s2=1.1        L=  10 log10 W first/last =     0.000 [-0.013, 0.012]  act first/last =     0.188  overall log10||grad|| =    2.042 nonfinite=0
+linear s2=1.1        L=  50 log10 W first/last =     0.010 [-0.014, 0.038]  act first/last =     1.011  overall log10||grad|| =    3.217 nonfinite=0
+linear s2=1.1        L= 200 log10 W first/last =    -0.007 [-0.069, 0.035]  act first/last =     4.094  overall log10||grad|| =    6.594 nonfinite=0
+ReLU s2=1.8          L=  10 log10 W first/last =     0.020 [-0.065, 0.100]  act first/last =    -0.202  overall log10||grad|| =    1.492 nonfinite=0
+ReLU s2=1.8          L=  50 log10 W first/last =     0.076 [-0.073, 0.182]  act first/last =    -1.163  overall log10||grad|| =    0.860 nonfinite=0
+ReLU s2=1.8          L= 200 log10 W first/last =     0.162 [-0.136, 0.578]  act first/last =    -4.744  overall log10||grad|| =   -2.410 nonfinite=0
+ReLU s2=2 (He)       L=  10 log10 W first/last =     0.020 [-0.065, 0.100]  act first/last =     0.004  overall log10||grad|| =    1.698 nonfinite=0
+ReLU s2=2 (He)       L=  50 log10 W first/last =     0.076 [-0.073, 0.182]  act first/last =    -0.042  overall log10||grad|| =    1.981 nonfinite=0
+ReLU s2=2 (He)       L= 200 log10 W first/last =     0.162 [-0.136, 0.578]  act first/last =    -0.191  overall log10||grad|| =    2.143 nonfinite=0
+ReLU s2=2.2          L=  10 log10 W first/last =     0.020 [-0.065, 0.100]  act first/last =     0.190  overall log10||grad|| =    1.884 nonfinite=0
+ReLU s2=2.2          L=  50 log10 W first/last =     0.076 [-0.073, 0.182]  act first/last =     0.972  overall log10||grad|| =    2.995 nonfinite=0
+ReLU s2=2.2          L= 200 log10 W first/last =     0.162 [-0.136, 0.578]  act first/last =     3.927  overall log10||grad|| =    6.261 nonfinite=0
+tanh s2=0.8          L=  10 log10 W first/last =     0.046 [0.035, 0.057]  act first/last =    -0.821  overall log10||grad|| =    0.989 nonfinite=0
+tanh s2=0.8          L=  50 log10 W first/last =     0.051 [0.025, 0.080]  act first/last =    -2.794  overall log10||grad|| =   -0.630 nonfinite=0
+tanh s2=0.8          L= 200 log10 W first/last =     0.039 [-0.003, 0.073]  act first/last =   -10.085  overall log10||grad|| =   -7.632 nonfinite=0
+tanh s2=1            L=  10 log10 W first/last =     0.070 [0.061, 0.081]  act first/last =    -0.551  overall log10||grad|| =    1.228 nonfinite=0
+tanh s2=1            L=  50 log10 W first/last =     0.090 [0.060, 0.120]  act first/last =    -0.921  overall log10||grad|| =    1.205 nonfinite=0
+tanh s2=1            L= 200 log10 W first/last =     0.110 [0.071, 0.158]  act first/last =    -1.235  overall log10||grad|| =    1.154 nonfinite=0
+tanh s2=1.5          L=  10 log10 W first/last =     0.161 [0.151, 0.172]  act first/last =    -0.192  overall log10||grad|| =    1.482 nonfinite=0
+tanh s2=1.5          L=  50 log10 W first/last =     0.527 [0.506, 0.549]  act first/last =     0.161  overall log10||grad|| =    2.031 nonfinite=0
+tanh s2=1.5          L= 200 log10 W first/last =     1.876 [1.773, 1.964]  act first/last =     1.511  overall log10||grad|| =    3.421 nonfinite=0
+tanh s2=3            L=  10 log10 W first/last =     0.478 [0.469, 0.486]  act first/last =     0.305  overall log10||grad|| =    1.758 nonfinite=0
+tanh s2=3            L=  50 log10 W first/last =     2.347 [2.313, 2.369]  act first/last =     2.174  overall log10||grad|| =    3.649 nonfinite=0
+tanh s2=3            L= 200 log10 W first/last =     9.385 [9.250, 9.516]  act first/last =     9.212  overall log10||grad|| =   10.692 nonfinite=0
+residual const c=1   L=  10 log10 W first/last =    -0.001 [-0.017, 0.014]  act first/last =     1.355  overall log10||grad|| =    3.212 nonfinite=0
+residual const c=1   L=  50 log10 W first/last =    -0.002 [-0.031, 0.016]  act first/last =     7.375  overall log10||grad|| =    9.573 nonfinite=0
+residual const c=1   L= 200 log10 W first/last =    -0.015 [-0.061, 0.026]  act first/last =    29.892  overall log10||grad|| =   32.419 nonfinite=0
+residual 1/L c=1     L=  10 log10 W first/last =     0.000 [-0.004, 0.003]  act first/last =     0.187  overall log10||grad|| =    2.041 nonfinite=0
+residual 1/L c=1     L=  50 log10 W first/last =    -0.001 [-0.004, 0.003]  act first/last =     0.210  overall log10||grad|| =    2.414 nonfinite=0
+residual 1/L c=1     L= 200 log10 W first/last =    -0.000 [-0.004, 0.003]  act first/last =     0.216  overall log10||grad|| =    2.719 nonfinite=0
+Pre-LN residual      L=  10 log10 W first/last =     0.472 [0.461, 0.482]  act first/last =     0.594  overall log10||grad|| =    1.943 nonfinite=0
+Pre-LN residual      L=  50 log10 W first/last =     0.953 [0.944, 0.962]  act first/last =     1.098  overall log10||grad|| =    2.496 nonfinite=0
+Pre-LN residual      L= 200 log10 W first/last =     1.391 [1.378, 1.403]  act first/last =     1.542  overall log10||grad|| =    2.961 nonfinite=0
+BN plain             L=  10 log10 W first/last =     0.763 [0.748, 0.780]  act first/last =     0.532  overall log10||grad|| =    2.060 nonfinite=0
+BN plain             L=  50 log10 W first/last =     4.056 [4.018, 4.081]  act first/last =     3.834  overall log10||grad|| =    5.362 nonfinite=0
+BN plain             L= 200 log10 W first/last =    16.386 [16.277, 16.520]  act first/last =    16.164  overall log10||grad|| =   17.697 nonfinite=0
+BN residual          L=  10 log10 W first/last =     0.373 [0.368, 0.382]  act first/last =     0.438  overall log10||grad|| =    1.745 nonfinite=0
+BN residual          L=  50 log10 W first/last =     0.875 [0.840, 0.913]  act first/last =     0.984  overall log10||grad|| =    2.324 nonfinite=0
+BN residual          L= 200 log10 W first/last =     1.559 [1.288, 1.803]  act first/last =     2.023  overall log10||grad|| =    3.260 nonfinite=0
+{'arch': 'linear s2=0.9', 'L': 10, 'dim': 32, 'null_dirs_min': 0, 'null_dirs_max': 0, 'top_exp': 0.08215395157359165, 'bottom_nonnull_exp': -2.579762118891496, 'spread_exp': 2.6619160704650877, 'log10_cond_nonnull': 11.560554606925749, 'std_exp': 0.5982662632935191}
+{'arch': 'linear s2=0.9', 'L': 50, 'dim': 32, 'null_dirs_min': 0, 'null_dirs_max': 0, 'top_exp': -0.02776333353091639, 'bottom_nonnull_exp': -2.4805618101754945, 'spread_exp': 2.4527984766445785, 'log10_cond_nonnull': 53.26184218137213, 'std_exp': 0.5400192564161544}
+{'arch': 'linear s2=0.9', 'L': 200, 'dim': 32, 'null_dirs_min': 0, 'null_dirs_max': 0, 'top_exp': -0.056559481113864774, 'bottom_nonnull_exp': -2.4308255504836005, 'spread_exp': 2.374266069369736, 'log10_cond_nonnull': 206.2261304994799, 'std_exp': 0.5275213123875419}
+{'arch': 'linear s2=1', 'L': 10, 'dim': 32, 'null_dirs_min': 0, 'null_dirs_max': 0, 'top_exp': 0.1348342094025049, 'bottom_nonnull_exp': -2.5270818610625807, 'spread_exp': 2.661916070465086, 'log10_cond_nonnull': 11.560554606925743, 'std_exp': 0.598266263293519}
+{'arch': 'linear s2=1', 'L': 50, 'dim': 32, 'null_dirs_min': 0, 'null_dirs_max': 0, 'top_exp': 0.02491692429799679, 'bottom_nonnull_exp': -2.427881552346582, 'spread_exp': 2.4527984766445785, 'log10_cond_nonnull': 53.26184218137213, 'std_exp': 0.5400192564161543}
+{'arch': 'linear s2=1', 'L': 200, 'dim': 32, 'null_dirs_min': 0, 'null_dirs_max': 0, 'top_exp': -0.0038792232849579125, 'bottom_nonnull_exp': -2.3781452926546907, 'spread_exp': 2.3742660693697326, 'log10_cond_nonnull': 206.22613049947958, 'std_exp': 0.527521312387542}
+{'arch': 'linear s2=1.1', 'L': 10, 'dim': 32, 'null_dirs_min': 0, 'null_dirs_max': 0, 'top_exp': 0.18248929930466729, 'bottom_nonnull_exp': -2.479426771160419, 'spread_exp': 2.661916070465086, 'log10_cond_nonnull': 11.560554606925745, 'std_exp': 0.598266263293519}
+{'arch': 'linear s2=1.1', 'L': 50, 'dim': 32, 'null_dirs_min': 0, 'null_dirs_max': 0, 'top_exp': 0.07257201420015919, 'bottom_nonnull_exp': -2.3802264624444156, 'spread_exp': 2.452798476644575, 'log10_cond_nonnull': 53.26184218137204, 'std_exp': 0.5400192564161539}
+{'arch': 'linear s2=1.1', 'L': 200, 'dim': 32, 'null_dirs_min': 0, 'null_dirs_max': 0, 'top_exp': 0.04377586661711718, 'bottom_nonnull_exp': -2.330490202752526, 'spread_exp': 2.374266069369644, 'log10_cond_nonnull': 206.22613049947185, 'std_exp': 0.527521312387542}
+{'arch': 'ReLU s2=1.8', 'L': 10, 'dim': 32, 'null_dirs_min': 18, 'null_dirs_max': 23, 'top_exp': 0.08702776879573873, 'bottom_nonnull_exp': -0.4505347471559313, 'spread_exp': 0.5375625159516699, 'log10_cond_nonnull': 2.3346043435583903, 'std_exp': 0.16870310774183603}
+{'arch': 'ReLU s2=1.8', 'L': 50, 'dim': 32, 'null_dirs_min': 20, 'null_dirs_max': 25, 'top_exp': -0.05077902059493787, 'bottom_nonnull_exp': -0.34633438349850765, 'spread_exp': 0.29555536290356976, 'log10_cond_nonnull': 6.417903160296669, 'std_exp': 0.09900562609642875}
+{'arch': 'ReLU s2=1.8', 'L': 200, 'dim': 32, 'null_dirs_min': 22, 'null_dirs_max': 26, 'top_exp': -0.07999306381776322, 'bottom_nonnull_exp': -0.30236413561828523, 'spread_exp': 0.222371071800522, 'log10_cond_nonnull': 19.314905883575708, 'std_exp': 0.07605492900989817}
+{'arch': 'ReLU s2=2 (He)', 'L': 10, 'dim': 32, 'null_dirs_min': 18, 'null_dirs_max': 23, 'top_exp': 0.13970802662465137, 'bottom_nonnull_exp': -0.39785448932701806, 'spread_exp': 0.5375625159516695, 'log10_cond_nonnull': 2.3346043435583885, 'std_exp': 0.16870310774183608}
+{'arch': 'ReLU s2=2 (He)', 'L': 50, 'dim': 32, 'null_dirs_min': 20, 'null_dirs_max': 25, 'top_exp': 0.0019012372339753066, 'bottom_nonnull_exp': -0.2936541256695945, 'spread_exp': 0.29555536290356976, 'log10_cond_nonnull': 6.417903160296667, 'std_exp': 0.09900562609642874}
+{'arch': 'ReLU s2=2 (He)', 'L': 200, 'dim': 32, 'null_dirs_min': 22, 'null_dirs_max': 26, 'top_exp': -0.027312805988850025, 'bottom_nonnull_exp': -0.2496838777893721, 'spread_exp': 0.22237107180052207, 'log10_cond_nonnull': 19.314905883575708, 'std_exp': 0.07605492900989817}
+{'arch': 'ReLU s2=2.2', 'L': 10, 'dim': 32, 'null_dirs_min': 18, 'null_dirs_max': 23, 'top_exp': 0.187363116526814, 'bottom_nonnull_exp': -0.35019939942485556, 'spread_exp': 0.5375625159516695, 'log10_cond_nonnull': 2.3346043435583885, 'std_exp': 0.16870310774183608}
+{'arch': 'ReLU s2=2.2', 'L': 50, 'dim': 32, 'null_dirs_min': 20, 'null_dirs_max': 25, 'top_exp': 0.04955632713613782, 'bottom_nonnull_exp': -0.2459990357674319, 'spread_exp': 0.29555536290356976, 'log10_cond_nonnull': 6.417903160296669, 'std_exp': 0.09900562609642875}
+{'arch': 'ReLU s2=2.2', 'L': 200, 'dim': 32, 'null_dirs_min': 22, 'null_dirs_max': 26, 'top_exp': 0.02034228391331247, 'bottom_nonnull_exp': -0.20202878788720974, 'spread_exp': 0.22237107180052224, 'log10_cond_nonnull': 19.31490588357572, 'std_exp': 0.07605492900989817}
+{'arch': 'tanh s2=0.8', 'L': 10, 'dim': 32, 'null_dirs_min': 0, 'null_dirs_max': 0, 'top_exp': -0.07186664939530875, 'bottom_nonnull_exp': -2.8979967144423684, 'spread_exp': 2.8261300650470598, 'log10_cond_nonnull': 12.27372692390816, 'std_exp': 0.6325103092268496}
+{'arch': 'tanh s2=0.8', 'L': 50, 'dim': 32, 'null_dirs_min': 0, 'null_dirs_max': 0, 'top_exp': -0.10711463733322044, 'bottom_nonnull_exp': -2.584104686179675, 'spread_exp': 2.4769900488464542, 'log10_cond_nonnull': 53.78715549716405, 'std_exp': 0.5463091931370734}
+{'arch': 'tanh s2=0.8', 'L': 200, 'dim': 32, 'null_dirs_min': 0, 'null_dirs_max': 0, 'top_exp': -0.1202705213392089, 'bottom_nonnull_exp': -2.503420025851635, 'spread_exp': 2.383149504512426, 'log10_cond_nonnull': 206.99773587204305, 'std_exp': 0.5291953256905565}
+{'arch': 'tanh s2=1', 'L': 10, 'dim': 32, 'null_dirs_min': 0, 'null_dirs_max': 0, 'top_exp': -0.007732157852256683, 'bottom_nonnull_exp': -2.9137046155174433, 'spread_exp': 2.905972457665186, 'log10_cond_nonnull': 12.620478029268215, 'std_exp': 0.6518640299666224}
+{'arch': 'tanh s2=1', 'L': 50, 'dim': 32, 'null_dirs_min': 0, 'null_dirs_max': 0, 'top_exp': -0.0229019012781033, 'bottom_nonnull_exp': -2.5041437573144774, 'spread_exp': 2.481241856036374, 'log10_cond_nonnull': 53.87948231719899, 'std_exp': 0.5488487412955285}
+{'arch': 'tanh s2=1', 'L': 200, 'dim': 32, 'null_dirs_min': 0, 'null_dirs_max': 0, 'top_exp': -0.017710739673058366, 'bottom_nonnull_exp': -2.401140584459337, 'spread_exp': 2.383429844786279, 'log10_cond_nonnull': 207.02208591884096, 'std_exp': 0.5299411103564291}
+{'arch': 'tanh s2=1.5', 'L': 10, 'dim': 32, 'null_dirs_min': 0, 'null_dirs_max': 0, 'top_exp': 0.08041684863746676, 'bottom_nonnull_exp': -3.1935128089871396, 'spread_exp': 3.273929657624606, 'log10_cond_nonnull': 14.218495844457692, 'std_exp': 0.7400544808653066}
+{'arch': 'tanh s2=1.5', 'L': 50, 'dim': 32, 'null_dirs_min': 0, 'null_dirs_max': 0, 'top_exp': 0.029891707750963302, 'bottom_nonnull_exp': -2.652823268617059, 'spread_exp': 2.6827149763680227, 'log10_cond_nonnull': 58.25441553779223, 'std_exp': 0.5984032963087748}
+{'arch': 'tanh s2=1.5', 'L': 200, 'dim': 32, 'null_dirs_min': 0, 'null_dirs_max': 0, 'top_exp': 0.0034562365880810367, 'bottom_nonnull_exp': -2.568890322183427, 'spread_exp': 2.5723465587715078, 'log10_cond_nonnull': 223.4311832034569, 'std_exp': 0.5763858903482469}
+{'arch': 'tanh s2=3', 'L': 10, 'dim': 32, 'null_dirs_min': 0, 'null_dirs_max': 0, 'top_exp': 0.22620637408727795, 'bottom_nonnull_exp': -4.8012172786765905, 'spread_exp': 5.0274236527638685, 'log10_cond_nonnull': 21.833823505852383, 'std_exp': 1.1760041252578444}
+{'arch': 'tanh s2=3', 'L': 50, 'dim': 32, 'null_dirs_min': 0, 'null_dirs_max': 0, 'top_exp': 0.11452898154211918, 'bottom_nonnull_exp': -4.2133653086902, 'spread_exp': 4.327894290232318, 'log10_cond_nonnull': 93.97903042542433, 'std_exp': 1.014449524862515}
+{'arch': 'tanh s2=3', 'L': 200, 'dim': 32, 'null_dirs_min': 0, 'null_dirs_max': 0, 'top_exp': 0.08111436601986058, 'bottom_nonnull_exp': -4.15573684542648, 'spread_exp': 4.236851211446339, 'log10_cond_nonnull': 368.0082203552506, 'std_exp': 0.9964733369938644}
+{'arch': 'residual const c=1', 'L': 10, 'dim': 32, 'null_dirs_min': 0, 'null_dirs_max': 0, 'top_exp': 0.47192036252730557, 'bottom_nonnull_exp': -1.475366971401638, 'spread_exp': 1.9472873339289438, 'log10_cond_nonnull': 8.456961438054353, 'std_exp': 0.4405263997364446}
+{'arch': 'residual const c=1', 'L': 50, 'dim': 32, 'null_dirs_min': 0, 'null_dirs_max': 0, 'top_exp': 0.37421619701460446, 'bottom_nonnull_exp': -1.386671416981379, 'spread_exp': 1.7608876139959837, 'log10_cond_nonnull': 38.23718870051194, 'std_exp': 0.38577266793627485}
+{'arch': 'residual const c=1', 'L': 200, 'dim': 32, 'null_dirs_min': 0, 'null_dirs_max': 0, 'top_exp': 0.3461573546401348, 'bottom_nonnull_exp': -1.3491168067547146, 'spread_exp': 1.695274161394849, 'log10_cond_nonnull': 147.2496427213891, 'std_exp': 0.3704880456859674}
+{'arch': 'residual 1/L c=1', 'L': 10, 'dim': 32, 'null_dirs_min': 0, 'null_dirs_max': 0, 'top_exp': 0.13081691071056462, 'bottom_nonnull_exp': -0.15022207704188661, 'spread_exp': 0.28103898775245123, 'log10_cond_nonnull': 1.2205368158056513, 'std_exp': 0.07811328095325268}
+{'arch': 'residual 1/L c=1', 'L': 50, 'dim': 32, 'null_dirs_min': 0, 'null_dirs_max': 0, 'top_exp': 0.024689900994220727, 'bottom_nonnull_exp': -0.025789511002950828, 'spread_exp': 0.050479411997171555, 'log10_cond_nonnull': 1.0961465040046205, 'std_exp': 0.014202033992999755}
+{'arch': 'residual 1/L c=1', 'L': 200, 'dim': 32, 'null_dirs_min': 0, 'null_dirs_max': 0, 'top_exp': 0.006335350819760717, 'bottom_nonnull_exp': -0.0063686203727934335, 'spread_exp': 0.012703971192554148, 'log10_cond_nonnull': 1.103452917436828, 'std_exp': 0.003555299865663368}
+{'arch': 'Pre-LN residual', 'L': 10, 'dim': 32, 'null_dirs_min': 0, 'null_dirs_max': 0, 'top_exp': 0.26639797064964044, 'bottom_nonnull_exp': -0.47056414475290403, 'spread_exp': 0.7369621154025443, 'log10_cond_nonnull': 3.200585800910724, 'std_exp': 0.17590210179877816}
+{'arch': 'Pre-LN residual', 'L': 50, 'dim': 32, 'null_dirs_min': 0, 'null_dirs_max': 0, 'top_exp': 0.07251227501743901, 'bottom_nonnull_exp': -0.11557792259689992, 'spread_exp': 0.18809019761433893, 'log10_cond_nonnull': 4.084326746199978, 'std_exp': 0.04713648164287969}
+{'arch': 'Pre-LN residual', 'L': 200, 'dim': 32, 'null_dirs_min': 0, 'null_dirs_max': 0, 'top_exp': 0.02622623119022343, 'bottom_nonnull_exp': -0.03695592448040978, 'spread_exp': 0.0631821556706332, 'log10_cond_nonnull': 5.48793231250165, 'std_exp': 0.015964343541415387}
+{'arch': 'BN plain', 'L': 10, 'dim': 256, 'null_dirs_min': 133, 'null_dirs_max': 154, 'top_exp': 0.38601574260908456, 'bottom_nonnull_exp': -1.1781613859654176, 'spread_exp': 1.5641771285745023, 'log10_cond_nonnull': 6.793134956591795, 'std_exp': 0.39890762880494784}
+{'arch': 'BN plain', 'L': 50, 'dim': 256, 'null_dirs_min': 139, 'null_dirs_max': 149, 'top_exp': 0.28083123017116485, 'bottom_nonnull_exp': -1.3977502033192422, 'spread_exp': 1.6785814334904068, 'log10_cond_nonnull': 36.4499326995067, 'std_exp': 0.43074442783950573}
+{'arch': 'BN plain', 'L': 200, 'dim': 256, 'null_dirs_min': 142, 'null_dirs_max': 162, 'top_exp': 0.24934222519366175, 'bottom_nonnull_exp': -0.8872230411026452, 'spread_exp': 1.1365652662963066, 'log10_cond_nonnull': 98.72080469507719, 'std_exp': 0.3075603324493178}
+{'arch': 'BN residual', 'L': 10, 'dim': 256, 'null_dirs_min': 0, 'null_dirs_max': 0, 'top_exp': 0.268677223514142, 'bottom_nonnull_exp': -0.6357342040049985, 'spread_exp': 0.9044114275191404, 'log10_cond_nonnull': 3.9278089234180547, 'std_exp': 0.15710917590368514}
+{'arch': 'BN residual', 'L': 50, 'dim': 256, 'null_dirs_min': 0, 'null_dirs_max': 0, 'top_exp': 0.10212092543998796, 'bottom_nonnull_exp': -0.15899036354437654, 'spread_exp': 0.2611112889843645, 'log10_cond_nonnull': 5.669959598427742, 'std_exp': 0.044486424587164786}
+{'arch': 'BN residual', 'L': 200, 'dim': 256, 'null_dirs_min': 0, 'null_dirs_max': 0, 'top_exp': 0.034405681726563754, 'bottom_nonnull_exp': -0.04988747288362296, 'spread_exp': 0.08429315461018672, 'log10_cond_nonnull': 7.32161038188435, 'std_exp': 0.013258544388784677}
+{'sigma_w2': 0.5, 'q_star': 6.4566450893060326e-15, 'chi1': 0.49999999999999367, 'half_log_chi1': -0.34657359027997897, 'rate_mean': -0.34583325810085463, 'rate_p10': -0.34806140464288704, 'rate_p90': -0.3422006558244683}
+{'sigma_w2': 0.7, 'q_star': 2.0184916740442365e-14, 'chi1': 0.6999999999999719, 'half_log_chi1': -0.1783374719693863, 'rate_mean': -0.17822154861623457, 'rate_p10': -0.18030794137732564, 'rate_p90': -0.17622726296896607}
+{'sigma_w2': 0.8, 'q_star': 3.923361066347088e-14, 'chi1': 0.7999999999999373, 'half_log_chi1': -0.11157177565714406, 'rate_mean': -0.11247384849468903, 'rate_p10': -0.11456913723154347, 'rate_p90': -0.11017351569864045}
+{'sigma_w2': 0.9, 'q_star': 8.839935704605014e-14, 'chi1': 0.8999999999998411, 'half_log_chi1': -0.0526802578290014, 'rate_mean': -0.05640584689874349, 'rate_p10': -0.05969246508204437, 'rate_p90': -0.05273638580899976}
+{'sigma_w2': 1.0, 'q_star': 0.0002503268600511972, 'chi1': 0.9994997844338057, 'half_log_chi1': -0.00025017035786842773, 'rate_mean': -0.01800717105475575, 'rate_p10': -0.019965563324985253, 'rate_p90': -0.015208367764658415}
+{'sigma_w2': 1.1, 'q_star': 0.05190793211827568, 'chi1': 1.0027488668247393, 'half_log_chi1': 0.001372547799905898, 'rate_mean': -0.0014059760304115571, 'rate_p10': -0.003432645107248372, 'rate_p90': 0.0007281201372646224}
+{'sigma_w2': 1.25, 'q_star': 0.13568873144856772, 'chi1': 1.013649960466182, 'half_log_chi1': 0.006778819465308366, 'rate_mean': 0.007192182720639933, 'rate_p10': 0.004718283055994129, 'rate_p90': 0.010682976345217785}
+{'sigma_w2': 1.5, 'q_star': 0.28689422938000936, 'chi1': 1.0405675650325048, 'half_log_chi1': 0.01988314995096907, 'rate_mean': 0.020887737064137962, 'rate_p10': 0.019003349151755333, 'rate_p90': 0.02271094532711105}
+{'sigma_w2': 2.0, 'q_star': 0.617964769768541, 'chi1': 1.1055288204400149, 'half_log_chi1': 0.050161895512655395, 'rate_mean': 0.05120384091645204, 'rate_p10': 0.04888734141433268, 'rate_p90': 0.0531078119015787}
+{'sigma_w2': 3.0, 'q_star': 1.345393223901886, 'chi1': 1.238797182780308, 'half_log_chi1': 0.10707044748108391, 'rate_mean': 0.10784150840037139, 'rate_p10': 0.10661720705212727, 'rate_p90': 0.10939033273256517}
+{'sigma_w2': 4.0, 'q_star': 2.1214733936983663, 'chi1': 1.3626768363389075, 'half_log_chi1': 0.154725513636079, 'rate_mean': 0.1553409545887475, 'rate_p10': 0.15425881877854, 'rate_p90': 0.15713994478076743}

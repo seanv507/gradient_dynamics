@@ -1,0 +1,37 @@
+{
+  "args": {
+    "seed": 0,
+    "out": "/home/sean/projects/gradient_dynamics/results/exp03",
+    "quick": false,
+    "device": "auto",
+    "n": 256,
+    "Ls": [
+      10,
+      50,
+      200,
+      1000
+    ],
+    "cs": [
+      0.1,
+      0.5,
+      1.0
+    ],
+    "seeds": 500,
+    "spec_seeds": 20,
+    "spec_Ls": [
+      50,
+      1000
+    ],
+    "chunk_elems": 67108864
+  },
+  "orthogonal_crosscheck": {
+    "L": 200,
+    "c": 1.0,
+    "real_haar_mean": 0.9809221719060883,
+    "real_haar_var": 0.018146717740258785,
+    "matrix_free_mean": 0.9907086327272498,
+    "matrix_free_var": 0.015198367045958488,
+    "real_seeds": 100,
+    "free_seeds": 2000
+  }
+}

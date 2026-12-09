@@ -1,0 +1,33 @@
+{
+  "args": {
+    "seed": 0,
+    "out": "/home/sean/projects/gradient_dynamics/results/exp04",
+    "quick": false,
+    "device": "auto",
+    "n": 10,
+    "P": 100,
+    "s": [
+      3.0,
+      2.0,
+      1.0
+    ],
+    "Ns": [
+      2,
+      3,
+      4,
+      6,
+      8
+    ],
+    "eps": [
+      0.1,
+      0.3,
+      0.6,
+      1.0
+    ],
+    "lr_frac": 0.1,
+    "tmax": 300.0,
+    "records": 3000,
+    "random_eps": 0.3,
+    "stab_steps": 3000
+  }
+}

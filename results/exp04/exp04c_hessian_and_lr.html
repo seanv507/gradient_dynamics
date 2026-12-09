@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    #vis.vega-embed {
+      width: 100%;
+      display: flex;
+    }
+
+    #vis.vega-embed details,
+    #vis.vega-embed details summary {
+      position: relative;
+    }
+  </style>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@6"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.1"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
+</head>
+<body>
+  <div id="vis"></div>
+  <script>
+    (function(vegaEmbed) {
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}, "axis": {"grid": true, "gridOpacity": 0.4, "labelFontSize": 10, "titleFontSize": 11}, "header": {"labelFontSize": 11, "titleFontSize": 11}, "legend": {"labelFontSize": 10, "labelLimit": 400, "symbolOpacity": 1, "titleFontSize": 10}, "title": {"fontSize": 13}}, "hconcat": [{"layer": [{"mark": {"type": "line", "color": "black", "strokeDash": [4, 3], "strokeWidth": 0.8}, "encoding": {"detail": {"field": "series", "type": "nominal"}, "x": {"field": "N", "title": "depth N", "type": "quantitative"}, "y": {"field": "v", "type": "quantitative"}}, "transform": [{"filter": {"field": "series", "oneOf": ["s=1: N", "s=(3,2,1): N s_max^(2-2/N)"]}}]}, {"mark": {"type": "point", "filled": true, "size": 70}, "encoding": {"color": {"field": "series", "title": null, "type": "nominal"}, "x": {"field": "N", "title": "depth N", "type": "quantitative"}, "y": {"field": "v", "title": "top Hessian eigenvalue at solution", "type": "quantitative"}}, "transform": [{"filter": {"field": "series", "oneOf": ["s=1: measured", "s=(3,2,1): measured"]}}]}], "data": {"name": "data-3415060c66523bc1571b0b2faba6e760"}, "height": 220, "title": "curvature (dashed: prediction)", "width": 280}, {"layer": [{"mark": {"type": "line", "color": "black", "strokeDash": [4, 3]}, "encoding": {"x": {"field": "N", "title": "depth N", "type": "quantitative"}, "y": {"field": "pred", "type": "quantitative"}}}, {"mark": {"type": "point", "color": "#f58518", "filled": true, "size": 70}, "encoding": {"x": {"field": "N", "title": "depth N", "type": "quantitative"}, "y": {"field": "lr", "scale": {"domain": [0.19236050456461812, 1.3003570108568232], "nice": false, "type": "log"}, "title": "largest stable learning rate", "type": "quantitative"}}}], "data": {"name": "data-3f98da14e9dba6560d77eb80fa33dbb9"}, "height": 220, "title": "GD stability at the s=1 solution (dashed: 2/N)", "width": 280}], "title": "Exp 4c: curvature at the balanced solution", "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json", "datasets": {"data-3415060c66523bc1571b0b2faba6e760": [{"N": 2, "v": 2.000000000000004, "series": "s=1: measured"}, {"N": 3, "v": 3.000000000000006, "series": "s=1: measured"}, {"N": 4, "v": 4.000000000000016, "series": "s=1: measured"}, {"N": 6, "v": 6.000000000000011, "series": "s=1: measured"}, {"N": 8, "v": 8.000000000000043, "series": "s=1: measured"}, {"N": 2, "v": 2.0, "series": "s=1: N"}, {"N": 3, "v": 3.0, "series": "s=1: N"}, {"N": 4, "v": 4.0, "series": "s=1: N"}, {"N": 6, "v": 6.0, "series": "s=1: N"}, {"N": 8, "v": 8.0, "series": "s=1: N"}, {"N": 2, "v": 6.0, "series": "s=(3,2,1): measured"}, {"N": 3, "v": 12.980246132766691, "series": "s=(3,2,1): measured"}, {"N": 4, "v": 20.78460969082654, "series": "s=(3,2,1): measured"}, {"N": 6, "v": 37.44150881493436, "series": "s=(3,2,1): measured"}, {"N": 8, "v": 54.70816936691482, "series": "s=(3,2,1): measured"}, {"N": 2, "v": 6.0, "series": "s=(3,2,1): N s_max^(2-2/N)"}, {"N": 3, "v": 12.980246132766679, "series": "s=(3,2,1): N s_max^(2-2/N)"}, {"N": 4, "v": 20.784609690826528, "series": "s=(3,2,1): N s_max^(2-2/N)"}, {"N": 6, "v": 37.44150881493428, "series": "s=(3,2,1): N s_max^(2-2/N)"}, {"N": 8, "v": 54.70816936691466, "series": "s=(3,2,1): N s_max^(2-2/N)"}], "data-3f98da14e9dba6560d77eb80fa33dbb9": [{"N": 2, "lr": 1.0002746237360178, "pred": 1.0}, {"N": 3, "lr": 0.6668497491573451, "pred": 0.6666666666666666}, {"N": 4, "lr": 0.5001373118680079, "pred": 0.5}, {"N": 6, "lr": 0.3334248745786726, "pred": 0.3333333333333333}, {"N": 8, "lr": 0.25006865593400357, "pred": 0.25}]}};
+      var embedOpt = {"mode": "vega-lite"};
+
+      function showError(el, error){
+          el.innerHTML = ('<div style="color:red;">'
+                          + '<p>JavaScript Error: ' + error.message + '</p>'
+                          + "<p>This usually means there's a typo in your chart specification. "
+                          + "See the javascript console for the full traceback.</p>"
+                          + '</div>');
+          throw error;
+      }
+      const el = document.getElementById('vis');
+      vegaEmbed("#vis", spec, embedOpt)
+        .catch(error => showError(el, error));
+    })(vegaEmbed);
+
+  </script>
+</body>
+</html>

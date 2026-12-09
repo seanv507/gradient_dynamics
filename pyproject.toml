@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gradlab"
+version = "0.1.0"
+description = "Numerical experiments on vanishing/exploding gradients in deep linear and near-linear networks"
+requires-python = ">=3.11"
+dependencies = ["numpy", "scipy", "torch", "polars", "altair>=5", "vl-convert-python"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
