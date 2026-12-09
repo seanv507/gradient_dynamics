@@ -23,12 +23,12 @@ Context: see `docs/gradients_notes.md` (exported from the Doc "Vanishing and Exp
 
 ## Experiment 1: Lyapunov spectrum of random matrix products
 
-Claim: for Gaussian init at critical scale (sigma2 = 1) and L << n, the Lyapunov exponent at quantile alpha = i/n is 0.5 * log(1 - alpha), so squared singular values of J are about (1 - alpha)^L. Orthogonal init gives all exponents 0.
+Claim: for Gaussian init at critical scale (sigma2 = 1), large n and large L, the Lyapunov exponent at quantile alpha = i/n is 0.5 * log(1 - alpha) (the triangle law of Isopi and Newman, the large-n limit of Newman's exact finite-n exponents), so squared singular values of J are about (1 - alpha)^L. When L >= n, Newman's exact finite-n exponents 0.5 * [log(2 sigma2 / n) + digamma((n - i + 1) / 2)] apply instead. Orthogonal init gives all exponents 0.
 
 - Settings: n in {64, 256, 1024}, L in {5, 20, 80}, init in {gaussian sigma2 = 0.5, 1.0, 2.0; orthogonal}.
 - Measure: per-index Lyapunov exponents (1/L) * log of singular values of J; also the mean of log norm drift per layer for a random unit vector.
 - Plots: (a) exponents versus alpha with the theory curve 0.5 * log(1 - alpha) overlaid; (b) log10 singular value of J versus alpha for each L; (c) log-norm of J x versus depth with 10-90 percentile bands, showing drift sigma2 and the sqrt(L / n) fluctuation.
-- Report: how the empirical curves deviate from theory as L / n grows (the regime L >= n).
+- Report: how the empirical curves deviate from theory at small L, and as L / n grows (the regime L >= n), where they should move toward Newman's finite-n formula.
 
 ## Experiment 2: finite-width fluctuations (depth relative to width)
 
@@ -36,7 +36,7 @@ Claim: at critical scale, the variance of log||J x|| grows like 2 L / n, so L / 
 
 - Sweep L and n over a grid at sigma2 = 1, record Var[log ||J x||^2] over many random inits and fixed unit x.
 - Plot the variance against L / n on one axis; all curves should collapse on a line of slope about 2. Fit and report the slope.
-- Repeat for ReLU (He init, sigma2 = 2) to check the same sum of 1 / n_l structure.
+- Repeat for ReLU (He init, sigma2 = 2) to check the same sum of 1 / n_l structure (Hanin 2018 for Jacobian entries; Hanin and Rolnick 2018 for activation sizes, with constant 5 sum 1 / n_l).
 
 ## Experiment 3: residual connections and depth scaling
 
@@ -49,13 +49,13 @@ Claim: for x -> x + A x with A entry variance c, E||J x||^2 = (1 + c)^L ||x||^2,
 
 ## Experiment 4: Saxe deep linear dynamics
 
-Claim: with whitened inputs and balanced aligned init, each mode obeys tau * du/dt = N * u^(2 - 2/N) * (s - u). For N = 2 this is logistic with plateau time (tau / 2s) * log(s / u0); for N >= 3 the plateau scales like u0^(-(N-2)/N); with per-layer scale eps < 1, u0 = eps^N and the plateau grows like eps^(-(N-2)).
+Claim (Saxe, McClelland, Ganguli): with whitened inputs and balanced aligned init, each mode obeys tau * du/dt = N * u^(2 - 2/N) * (s - u). For N = 2 this is logistic with plateau time (tau / 2s) * log(s / u0); for N >= 3 the plateau scales like u0^(-(N-2)/N); with per-layer scale eps < 1, u0 = eps^N and the plateau grows like eps^(-(N-2)).
 
 - Data: synthetic regression with whitened inputs (Sigma_xx = I) and a target of known singular values, for example s = (3, 2, 1) in n = 10 dimensions.
 - Models: deep linear nets with N in {2, 3, 4, 6, 8}, balanced init at per-layer scale eps in {0.1, 0.3, 0.6, 1.0}; also a random Gaussian small-init variant to show how it differs from the balanced aligned case.
 - Train by full-batch gradient descent with a small step, approximating gradient flow; record loss and the singular values of the end-to-end map over time.
 - Plots: (a) learning curves per mode for several N and eps, with the integrated mode equation overlaid; (b) plateau time versus eps on log axes for each N with the predicted slope; (c) top Hessian eigenvalue at the solution versus N (prediction: N for s = 1) and the largest stable learning rate versus N.
-- Check the conservation law: the Frobenius norm of W_{l+1}^T W_{l+1} - W_l W_l^T stays constant (up to step-size error) along training.
+- Check the conservation law (Arora, Cohen, Hazan; Du, Hu, Lee): W_{l+1}^T W_{l+1} - W_l W_l^T stays constant under gradient flow, so along GD training its Frobenius norm changes only by step-size error.
 
 ## Experiment 5: gradient norms by architecture, linear versus nonlinear
 
@@ -67,7 +67,7 @@ Purpose: see where the linear picture holds and where it breaks.
 - Checks against the document's claims:
   - linear and ReLU nets are exponentially unstable away from critical scale;
   - tanh shows the order/chaos transition near chi_1 = sigma_w^2 * E[phi'(sqrt(q*) z)^2] = 1 (compute chi_1 numerically with Gauss-Hermite quadrature and overlay the transition);
-  - BN plain nets show gradient explosion at init and BN with skips does not;
+  - BN plain nets show gradient explosion at init (Yang et al.: per layer the squared gradient norm grows by (B - 2) / (B - 3) for linear nets with batch size B, and by a factor falling to pi / (pi - 1) for ReLU as B grows; compare the measured rate), and BN with skips does not (De and Smith; Yang et al. analyse only nets without skips);
   - in Pre-LN the stream norm grows roughly like layer index, so block l's relative contribution falls like 1 / sqrt(l); measure the ratio of branch norm to stream norm per layer.
 
 ## Experiment 6: normalization on the linear Lyapunov spectrum
@@ -76,7 +76,7 @@ Claim: scalar normalization subtracts the common drift but leaves the difference
 
 - Compare plain Gaussian linear products with x -> W x / ||W x|| (and with mean subtraction as in LayerNorm) at n = 256, L up to 200.
 - Measure the Lyapunov spectrum of the normalized Jacobian and the effective rank of the representation of a batch of 64 random inputs versus depth (rank collapse).
-- Then add batch normalization across the batch dimension at each layer and show that the representation Gram matrix moves toward orthogonality (cosine similarity between samples versus depth), following Daneshmand et al.
+- Then add batch normalization across the batch dimension at each layer and measure how the representation Gram matrix moves toward orthogonality (cosine similarity between samples versus depth), at two widths. Daneshmand et al. prove BN avoids rank collapse (2020) and orthogonalizes representations up to a deviation inversely proportional to width (2021), so expect a width-dependent floor rather than exact orthogonality.
 
 ## Deliverables
 
