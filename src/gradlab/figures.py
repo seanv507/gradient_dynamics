@@ -378,7 +378,7 @@ def plot_exp04(out: Path) -> None:
 # ------------------------------------------------------------------------------------------------ exp 5
 
 def _arch_style(archs):
-    dash = [[5, 3] if ("BN" in a or "residual" in a.lower()) else [1, 0] for a in archs]
+    dash = [[5, 3] if ("BN" in a or "Pre-LN" in a or "residual" in a.lower()) else [1, 0] for a in archs]
     color = alt.Color("arch:N", sort=archs, scale=alt.Scale(domain=archs, scheme="tableau20"), title="architecture")
     # same field and title as the colour channel -> Vega-Lite merges them into one legend showing both
     sd = alt.StrokeDash("arch:N", sort=archs, scale=alt.Scale(domain=archs, range=dash), title="architecture")
@@ -458,33 +458,45 @@ def plot_exp05(out: Path) -> None:
     pre = out / "preln_stream.csv"
     if pre.exists():
         p = _read(out, "preln_stream.csv")
+        if "branch" not in p.columns:                      # results written before the linear branch existed
+            p = p.with_columns(pl.lit("ReLU").alias("branch"))
         # statistics at layer l do not depend on total depth L (curves for smaller L lie exactly on top),
         # so only the deepest net is drawn
         Lm = int(p["L"].max())
         p = p.filter(pl.col("L") == Lm)
-        long = p.unpivot(index=["L", "layer"], on=["stream_ms_before", "stream_centred_var_before"],
+        branches = [b for b in ("ReLU", "linear") if b in p["branch"].unique().to_list()]
+        bcol = alt.Color("branch:N", scale=alt.Scale(domain=branches, range=["#d62728", "#1f77b4"][:len(branches)]),
+                         title="branch")
+        long = p.unpivot(index=["branch", "L", "layer"], on=["stream_ms_before", "stream_centred_var_before"],
                          variable_name="stat", value_name="v").with_columns(
             pl.col("stat").replace_strict({"stream_ms_before": "mean square",
                                            "stream_centred_var_before": "centred variance"}))
         xs = alt.X("layer:Q", scale=_logscale(p["layer"], 1.05), title="layer l")
         left = alt.Chart(long).mark_line().encode(
-            x=xs, y=alt.Y("v:Q", scale=alt.Scale(type="log"), title="stream statistic per coordinate"),
-            strokeDash=alt.StrokeDash("stat:N", title=None)).properties(
-            width=300, height=240, title="stream growth (slopes: mean square ~ l^2, centred ~ l)")
-        r = p
-        r1 = float(r.filter(pl.col("layer") == 2)["branch_over_stream"][0])
-        refs = pl.concat([
-            pl.DataFrame({"layer": r["layer"], "v": r1 * np.sqrt(2.0 / r["layer"].to_numpy()), "ref": "~ 1/sqrt(l)"}),
-            pl.DataFrame({"layer": r["layer"], "v": r1 * 2.0 / r["layer"].to_numpy(), "ref": "~ 1/l"})])
+            x=xs, y=alt.Y("v:Q", scale=_logscale(long["v"]), title="stream statistic per coordinate"),
+            color=bcol, strokeDash=alt.StrokeDash("stat:N", title=None),
+            detail="stat:N").properties(width=300, height=240, title="stream growth")
+        lay = p["layer"].to_numpy().astype(float)
+        refs = []
+        for b, ref, f in (("linear", "~ 1/sqrt(l)", lambda l: np.sqrt(2.0 / l)), ("ReLU", "~ 1/l", lambda l: 2.0 / l)):
+            if b in branches:
+                rb = p.filter(pl.col("branch") == b).sort("layer")
+                r1 = float(rb.filter(pl.col("layer") == 2)["branch_over_stream"][0])
+                refs.append(pl.DataFrame({"layer": rb["layer"], "v": r1 * f(rb["layer"].to_numpy().astype(float)),
+                                          "ref": ref}))
+        refs = pl.concat(refs)
+        ry = _logscale(np.concatenate([p["branch_over_stream"].to_numpy(), refs["v"].to_numpy()]))
         right = alt.layer(
             alt.Chart(p).mark_line().encode(
-                x=xs, y=alt.Y("branch_over_stream:Q", scale=alt.Scale(type="log"), title="||branch_l|| / ||stream_l||"),
-                color=alt.value("#1f77b4")),
+                x=xs, y=alt.Y("branch_over_stream:Q", scale=ry, title="||branch_l|| / ||stream_l||"),
+                color=bcol),
             alt.Chart(refs).mark_line(color="black", strokeWidth=0.8).encode(
-                x=xs, y=alt.Y("v:Q", scale=alt.Scale(type="log")), strokeDash=alt.StrokeDash("ref:N", title=None)),
+                x=xs, y=alt.Y("v:Q", scale=ry), strokeDash=alt.StrokeDash("ref:N", title="reference")),
         ).properties(width=300, height=240, title="relative branch contribution")
         _save(alt.hconcat(left, right).resolve_scale(strokeDash="independent").properties(
-            title=f"Exp 5e: Pre-LN residual (branch LN -> linear -> ReLU), L = {Lm}"), out, "exp05e_preln_stream")
+            title=[f"Exp 5e: Pre-LN residual x + branch(LN(x)), L = {Lm}",
+                   "branch: ReLU(W LN x), sigma^2 = 2 (red) or W LN x, sigma^2 = 1 (blue, zero mean: its two stream curves coincide)"]),
+              out, "exp05e_preln_stream")
 
 
 # ------------------------------------------------------------------------------------------------ exp 6

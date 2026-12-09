@@ -63,6 +63,8 @@ class Layer(nn.Module):
             return h @ W.T
         if k == "preln":
             return torch.relu(layer_norm(h) @ W.T)
+        if k == "preln_linear":
+            return layer_norm(h) @ W.T
         if k in ("bn_relu", "res_bn_relu"):
             return torch.relu(batch_norm(h @ W.T))
         if k == "bn_linear":
@@ -76,7 +78,7 @@ class Layer(nn.Module):
 
 def _layer(w, kind):
     lay = Layer(w, kind)
-    lay.residual = kind in ("res_linear", "preln", "res_bn_relu")
+    lay.residual = kind in ("res_linear", "preln", "preln_linear", "res_bn_relu")
     lay.batch_coupled = kind in ("bn_relu", "res_bn_relu", "bn_linear")
     return lay
 
@@ -146,9 +148,15 @@ def plain_tanh(n, L, sigma_w2=1.0, **kw) -> Net:
     return Net([_layer(w, "tanh") for w in _weights(n, L, "gaussian", sigma_w2, **kw)], f"tanh s2={sigma_w2:g}")
 
 
-def preln_block(n, L, sigma2=2.0, **kw) -> Net:
-    """Pre-LN residual: x -> x + ReLU(W LN(x))."""
-    return Net([_layer(w, "preln") for w in _weights(n, L, "gaussian", sigma2, **kw)], "Pre-LN residual")
+def preln_block(n, L, sigma2=2.0, branch="relu", **kw) -> Net:
+    """Pre-LN residual: x -> x + ReLU(W LN(x)) (branch="relu"), or x -> x + W LN(x) (branch="linear").
+
+    The linear branch has zero mean; with sigma2 = 1 it adds the same per-coordinate variance per block as the
+    ReLU branch does with sigma2 = 2.
+    """
+    kind = {"relu": "preln", "linear": "preln_linear"}[branch]
+    name = "Pre-LN residual" if branch == "relu" else "Pre-LN linear branch"
+    return Net([_layer(w, kind) for w in _weights(n, L, "gaussian", sigma2, **kw)], name)
 
 
 def bn_block(n, L, sigma2=2.0, residual=False, **kw) -> Net:

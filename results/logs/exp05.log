@@ -1,93 +1,99 @@
-[linear s2=0.9 L=10] 4.4s
-[  jacobian spectrum linear s2=0.9 L=10] 2.3s
-[linear s2=0.9 L=50] 14.4s
-[  jacobian spectrum linear s2=0.9 L=50] 3.7s
-[linear s2=0.9 L=200] 55.0s
-[  jacobian spectrum linear s2=0.9 L=200] 11.7s
-[linear s2=1 L=10] 3.2s
-[  jacobian spectrum linear s2=1 L=10] 0.9s
-[linear s2=1 L=50] 14.0s
-[  jacobian spectrum linear s2=1 L=50] 2.9s
-[linear s2=1 L=200] 66.7s
-[  jacobian spectrum linear s2=1 L=200] 15.4s
-[linear s2=1.1 L=10] 4.0s
-[  jacobian spectrum linear s2=1.1 L=10] 0.7s
-[linear s2=1.1 L=50] 13.3s
-[  jacobian spectrum linear s2=1.1 L=50] 4.4s
-[linear s2=1.1 L=200] 72.9s
-[  jacobian spectrum linear s2=1.1 L=200] 19.3s
-[ReLU s2=1.8 L=10] 3.5s
-[  jacobian spectrum ReLU s2=1.8 L=10] 0.2s
-[ReLU s2=1.8 L=50] 19.4s
-[  jacobian spectrum ReLU s2=1.8 L=50] 3.0s
-[ReLU s2=1.8 L=200] 70.1s
-[  jacobian spectrum ReLU s2=1.8 L=200] 8.2s
-[ReLU s2=2 (He) L=10] 1.5s
-[  jacobian spectrum ReLU s2=2 (He) L=10] 0.5s
-[ReLU s2=2 (He) L=50] 7.7s
-[  jacobian spectrum ReLU s2=2 (He) L=50] 0.9s
-[ReLU s2=2 (He) L=200] 34.3s
-[  jacobian spectrum ReLU s2=2 (He) L=200] 6.2s
-[ReLU s2=2.2 L=10] 2.2s
-[  jacobian spectrum ReLU s2=2.2 L=10] 0.3s
-[ReLU s2=2.2 L=50] 8.0s
-[  jacobian spectrum ReLU s2=2.2 L=50] 1.6s
-[ReLU s2=2.2 L=200] 32.3s
-[  jacobian spectrum ReLU s2=2.2 L=200] 5.8s
-[tanh s2=0.8 L=10] 1.8s
-[  jacobian spectrum tanh s2=0.8 L=10] 0.5s
-[tanh s2=0.8 L=50] 7.1s
-[  jacobian spectrum tanh s2=0.8 L=50] 0.7s
-[tanh s2=0.8 L=200] 39.5s
-[  jacobian spectrum tanh s2=0.8 L=200] 9.5s
-[tanh s2=1 L=10] 3.4s
-[  jacobian spectrum tanh s2=1 L=10] 0.9s
-[tanh s2=1 L=50] 10.0s
-[  jacobian spectrum tanh s2=1 L=50] 1.4s
-[tanh s2=1 L=200] 41.6s
-[  jacobian spectrum tanh s2=1 L=200] 8.1s
-[tanh s2=1.5 L=10] 2.0s
-[  jacobian spectrum tanh s2=1.5 L=10] 0.7s
-[tanh s2=1.5 L=50] 14.0s
-[  jacobian spectrum tanh s2=1.5 L=50] 1.7s
-[tanh s2=1.5 L=200] 122.2s
-[  jacobian spectrum tanh s2=1.5 L=200] 28.0s
-[tanh s2=3 L=10] 5.0s
-[  jacobian spectrum tanh s2=3 L=10] 1.5s
-[tanh s2=3 L=50] 35.8s
-[  jacobian spectrum tanh s2=3 L=50] 7.1s
-[tanh s2=3 L=200] 146.0s
-[  jacobian spectrum tanh s2=3 L=200] 25.0s
-[residual const c=1 L=10] 6.9s
-[  jacobian spectrum residual const c=1 L=10] 1.6s
-[residual const c=1 L=50] 24.0s
-[  jacobian spectrum residual const c=1 L=50] 5.6s
-[residual const c=1 L=200] 87.9s
-[  jacobian spectrum residual const c=1 L=200] 18.6s
-[residual 1/L c=1 L=10] 4.7s
-[  jacobian spectrum residual 1/L c=1 L=10] 1.5s
-[residual 1/L c=1 L=50] 15.0s
-[  jacobian spectrum residual 1/L c=1 L=50] 5.9s
-[residual 1/L c=1 L=200] 74.6s
-[  jacobian spectrum residual 1/L c=1 L=200] 13.9s
-[Pre-LN residual L=10] 7.2s
-[  jacobian spectrum Pre-LN residual L=10] 0.9s
-[Pre-LN residual L=50] 8.1s
-[  jacobian spectrum Pre-LN residual L=50] 1.5s
-[Pre-LN residual L=200] 32.0s
-[  jacobian spectrum Pre-LN residual L=200] 2.9s
-[BN plain L=10] 0.7s
-[  jacobian spectrum BN plain L=10] 6.1s
-[BN plain L=50] 3.7s
-[  jacobian spectrum BN plain L=50] 10.0s
-[BN plain L=200] 19.0s
-[  jacobian spectrum BN plain L=200] 41.9s
+[linear s2=0.9 L=10] 0.9s
+[  jacobian spectrum linear s2=0.9 L=10] 0.9s
+[linear s2=0.9 L=50] 2.3s
+[  jacobian spectrum linear s2=0.9 L=50] 0.4s
+[linear s2=0.9 L=200] 11.1s
+[  jacobian spectrum linear s2=0.9 L=200] 1.1s
+[linear s2=1 L=10] 0.5s
+[  jacobian spectrum linear s2=1 L=10] 0.1s
+[linear s2=1 L=50] 1.9s
+[  jacobian spectrum linear s2=1 L=50] 0.4s
+[linear s2=1 L=200] 9.9s
+[  jacobian spectrum linear s2=1 L=200] 1.4s
+[linear s2=1.1 L=10] 0.7s
+[  jacobian spectrum linear s2=1.1 L=10] 0.1s
+[linear s2=1.1 L=50] 3.1s
+[  jacobian spectrum linear s2=1.1 L=50] 0.4s
+[linear s2=1.1 L=200] 9.1s
+[  jacobian spectrum linear s2=1.1 L=200] 1.4s
+[ReLU s2=1.8 L=10] 0.7s
+[  jacobian spectrum ReLU s2=1.8 L=10] 0.1s
+[ReLU s2=1.8 L=50] 2.0s
+[  jacobian spectrum ReLU s2=1.8 L=50] 0.4s
+[ReLU s2=1.8 L=200] 9.9s
+[  jacobian spectrum ReLU s2=1.8 L=200] 1.3s
+[ReLU s2=2 (He) L=10] 0.4s
+[  jacobian spectrum ReLU s2=2 (He) L=10] 0.1s
+[ReLU s2=2 (He) L=50] 2.1s
+[  jacobian spectrum ReLU s2=2 (He) L=50] 0.5s
+[ReLU s2=2 (He) L=200] 8.6s
+[  jacobian spectrum ReLU s2=2 (He) L=200] 1.3s
+[ReLU s2=2.2 L=10] 0.4s
+[  jacobian spectrum ReLU s2=2.2 L=10] 0.1s
+[ReLU s2=2.2 L=50] 2.0s
+[  jacobian spectrum ReLU s2=2.2 L=50] 0.5s
+[ReLU s2=2.2 L=200] 8.8s
+[  jacobian spectrum ReLU s2=2.2 L=200] 1.4s
+[tanh s2=0.8 L=10] 0.5s
+[  jacobian spectrum tanh s2=0.8 L=10] 0.1s
+[tanh s2=0.8 L=50] 2.6s
+[  jacobian spectrum tanh s2=0.8 L=50] 0.4s
+[tanh s2=0.8 L=200] 11.9s
+[  jacobian spectrum tanh s2=0.8 L=200] 1.4s
+[tanh s2=1 L=10] 0.5s
+[  jacobian spectrum tanh s2=1 L=10] 0.1s
+[tanh s2=1 L=50] 2.7s
+[  jacobian spectrum tanh s2=1 L=50] 0.4s
+[tanh s2=1 L=200] 12.5s
+[  jacobian spectrum tanh s2=1 L=200] 1.4s
+[tanh s2=1.5 L=10] 0.5s
+[  jacobian spectrum tanh s2=1.5 L=10] 0.1s
+[tanh s2=1.5 L=50] 3.4s
+[  jacobian spectrum tanh s2=1.5 L=50] 0.4s
+[tanh s2=1.5 L=200] 12.5s
+[  jacobian spectrum tanh s2=1.5 L=200] 1.4s
+[tanh s2=3 L=10] 0.5s
+[  jacobian spectrum tanh s2=3 L=10] 0.1s
+[tanh s2=3 L=50] 2.8s
+[  jacobian spectrum tanh s2=3 L=50] 0.4s
+[tanh s2=3 L=200] 15.0s
+[  jacobian spectrum tanh s2=3 L=200] 1.5s
+[residual const c=1 L=10] 0.8s
+[  jacobian spectrum residual const c=1 L=10] 0.1s
+[residual const c=1 L=50] 3.6s
+[  jacobian spectrum residual const c=1 L=50] 0.3s
+[residual const c=1 L=200] 11.4s
+[  jacobian spectrum residual const c=1 L=200] 1.4s
+[residual 1/L c=1 L=10] 0.5s
+[  jacobian spectrum residual 1/L c=1 L=10] 0.1s
+[residual 1/L c=1 L=50] 2.7s
+[  jacobian spectrum residual 1/L c=1 L=50] 0.4s
+[residual 1/L c=1 L=200] 13.1s
+[  jacobian spectrum residual 1/L c=1 L=200] 1.4s
+[Pre-LN residual L=10] 0.6s
+[  jacobian spectrum Pre-LN residual L=10] 0.2s
+[Pre-LN residual L=50] 3.4s
+[  jacobian spectrum Pre-LN residual L=50] 0.6s
+[Pre-LN residual L=200] 14.7s
+[  jacobian spectrum Pre-LN residual L=200] 2.3s
+[Pre-LN linear branch L=10] 0.6s
+[  jacobian spectrum Pre-LN linear branch L=10] 0.1s
+[Pre-LN linear branch L=50] 3.2s
+[  jacobian spectrum Pre-LN linear branch L=50] 0.6s
+[Pre-LN linear branch L=200] 15.4s
+[  jacobian spectrum Pre-LN linear branch L=200] 2.2s
+[BN plain L=10] 0.5s
+[  jacobian spectrum BN plain L=10] 4.5s
+[BN plain L=50] 5.3s
+[  jacobian spectrum BN plain L=50] 9.2s
+[BN plain L=200] 18.8s
+[  jacobian spectrum BN plain L=200] 36.7s
 [BN residual L=10] 1.2s
-[  jacobian spectrum BN residual L=10] 5.3s
-[BN residual L=50] 4.1s
-[  jacobian spectrum BN residual L=50] 15.2s
-[BN residual L=200] 24.1s
-[  jacobian spectrum BN residual L=200] 42.7s
+[  jacobian spectrum BN residual L=10] 5.2s
+[BN residual L=50] 6.0s
+[  jacobian spectrum BN residual L=50] 11.1s
+[BN residual L=200] 18.1s
+[  jacobian spectrum BN residual L=200] 38.8s
 linear s2=0.9        L=  10 log10 W first/last =     0.000 [-0.013, 0.012]  act first/last =    -0.204  overall log10||grad|| =    1.650 nonfinite=0
 linear s2=0.9        L=  50 log10 W first/last =     0.010 [-0.014, 0.038]  act first/last =    -1.124  overall log10||grad|| =    1.082 nonfinite=0
 linear s2=0.9        L= 200 log10 W first/last =    -0.007 [-0.069, 0.035]  act first/last =    -4.577  overall log10||grad|| =   -2.077 nonfinite=0
@@ -127,9 +133,12 @@ residual 1/L c=1     L= 200 log10 W first/last =    -0.000 [-0.004, 0.003]  act 
 Pre-LN residual      L=  10 log10 W first/last =     0.472 [0.461, 0.482]  act first/last =     0.594  overall log10||grad|| =    1.943 nonfinite=0
 Pre-LN residual      L=  50 log10 W first/last =     0.953 [0.944, 0.962]  act first/last =     1.098  overall log10||grad|| =    2.496 nonfinite=0
 Pre-LN residual      L= 200 log10 W first/last =     1.391 [1.378, 1.403]  act first/last =     1.542  overall log10||grad|| =    2.961 nonfinite=0
+Pre-LN linear branch L=  10 log10 W first/last =     0.373 [0.370, 0.379]  act first/last =     0.504  overall log10||grad|| =    2.029 nonfinite=0
+Pre-LN linear branch L=  50 log10 W first/last =     0.709 [0.700, 0.717]  act first/last =     0.855  overall log10||grad|| =    2.484 nonfinite=0
+Pre-LN linear branch L= 200 log10 W first/last =     1.007 [0.998, 1.017]  act first/last =     1.159  overall log10||grad|| =    2.856 nonfinite=0
 BN plain             L=  10 log10 W first/last =     0.763 [0.748, 0.780]  act first/last =     0.532  overall log10||grad|| =    2.060 nonfinite=0
 BN plain             L=  50 log10 W first/last =     4.056 [4.018, 4.081]  act first/last =     3.834  overall log10||grad|| =    5.362 nonfinite=0
-BN plain             L= 200 log10 W first/last =    16.386 [16.277, 16.520]  act first/last =    16.164  overall log10||grad|| =   17.697 nonfinite=0
+BN plain             L= 200 log10 W first/last =    16.440 [16.317, 16.529]  act first/last =    16.221  overall log10||grad|| =   17.747 nonfinite=0
 BN residual          L=  10 log10 W first/last =     0.373 [0.368, 0.382]  act first/last =     0.438  overall log10||grad|| =    1.745 nonfinite=0
 BN residual          L=  50 log10 W first/last =     0.875 [0.840, 0.913]  act first/last =     0.984  overall log10||grad|| =    2.324 nonfinite=0
 BN residual          L= 200 log10 W first/last =     1.559 [1.288, 1.803]  act first/last =     2.023  overall log10||grad|| =    3.260 nonfinite=0
@@ -172,20 +181,23 @@ BN residual          L= 200 log10 W first/last =     1.559 [1.288, 1.803]  act f
 {'arch': 'Pre-LN residual', 'L': 10, 'dim': 32, 'null_dirs_min': 0, 'null_dirs_max': 0, 'top_exp': 0.26639797064964044, 'bottom_nonnull_exp': -0.47056414475290403, 'spread_exp': 0.7369621154025443, 'log10_cond_nonnull': 3.200585800910724, 'std_exp': 0.17590210179877816}
 {'arch': 'Pre-LN residual', 'L': 50, 'dim': 32, 'null_dirs_min': 0, 'null_dirs_max': 0, 'top_exp': 0.07251227501743901, 'bottom_nonnull_exp': -0.11557792259689992, 'spread_exp': 0.18809019761433893, 'log10_cond_nonnull': 4.084326746199978, 'std_exp': 0.04713648164287969}
 {'arch': 'Pre-LN residual', 'L': 200, 'dim': 32, 'null_dirs_min': 0, 'null_dirs_max': 0, 'top_exp': 0.02622623119022343, 'bottom_nonnull_exp': -0.03695592448040978, 'spread_exp': 0.0631821556706332, 'log10_cond_nonnull': 5.48793231250165, 'std_exp': 0.015964343541415387}
-{'arch': 'BN plain', 'L': 10, 'dim': 256, 'null_dirs_min': 133, 'null_dirs_max': 154, 'top_exp': 0.38601574260908456, 'bottom_nonnull_exp': -1.1781613859654176, 'spread_exp': 1.5641771285745023, 'log10_cond_nonnull': 6.793134956591795, 'std_exp': 0.39890762880494784}
-{'arch': 'BN plain', 'L': 50, 'dim': 256, 'null_dirs_min': 139, 'null_dirs_max': 149, 'top_exp': 0.28083123017116485, 'bottom_nonnull_exp': -1.3977502033192422, 'spread_exp': 1.6785814334904068, 'log10_cond_nonnull': 36.4499326995067, 'std_exp': 0.43074442783950573}
-{'arch': 'BN plain', 'L': 200, 'dim': 256, 'null_dirs_min': 142, 'null_dirs_max': 162, 'top_exp': 0.24934222519366175, 'bottom_nonnull_exp': -0.8872230411026452, 'spread_exp': 1.1365652662963066, 'log10_cond_nonnull': 98.72080469507719, 'std_exp': 0.3075603324493178}
-{'arch': 'BN residual', 'L': 10, 'dim': 256, 'null_dirs_min': 0, 'null_dirs_max': 0, 'top_exp': 0.268677223514142, 'bottom_nonnull_exp': -0.6357342040049985, 'spread_exp': 0.9044114275191404, 'log10_cond_nonnull': 3.9278089234180547, 'std_exp': 0.15710917590368514}
-{'arch': 'BN residual', 'L': 50, 'dim': 256, 'null_dirs_min': 0, 'null_dirs_max': 0, 'top_exp': 0.10212092543998796, 'bottom_nonnull_exp': -0.15899036354437654, 'spread_exp': 0.2611112889843645, 'log10_cond_nonnull': 5.669959598427742, 'std_exp': 0.044486424587164786}
-{'arch': 'BN residual', 'L': 200, 'dim': 256, 'null_dirs_min': 0, 'null_dirs_max': 0, 'top_exp': 0.034405681726563754, 'bottom_nonnull_exp': -0.04988747288362296, 'spread_exp': 0.08429315461018672, 'log10_cond_nonnull': 7.32161038188435, 'std_exp': 0.013258544388784677}
-{'sigma_w2': 0.5, 'q_star': 6.4566450893060326e-15, 'chi1': 0.49999999999999367, 'half_log_chi1': -0.34657359027997897, 'rate_mean': -0.34583325810085463, 'rate_p10': -0.34806140464288704, 'rate_p90': -0.3422006558244683}
-{'sigma_w2': 0.7, 'q_star': 2.0184916740442365e-14, 'chi1': 0.6999999999999719, 'half_log_chi1': -0.1783374719693863, 'rate_mean': -0.17822154861623457, 'rate_p10': -0.18030794137732564, 'rate_p90': -0.17622726296896607}
+{'arch': 'Pre-LN linear branch', 'L': 10, 'dim': 32, 'null_dirs_min': 0, 'null_dirs_max': 0, 'top_exp': 0.22957307250228945, 'bottom_nonnull_exp': -0.4196858601033299, 'spread_exp': 0.6492589326056194, 'log10_cond_nonnull': 2.819695717570158, 'std_exp': 0.1598491401412501}
+{'arch': 'Pre-LN linear branch', 'L': 50, 'dim': 32, 'null_dirs_min': 0, 'null_dirs_max': 0, 'top_exp': 0.06330614143131494, 'bottom_nonnull_exp': -0.10916142963835611, 'spread_exp': 0.17246757106967103, 'log10_cond_nonnull': 3.7450857211407524, 'std_exp': 0.04258732830284372}
+{'arch': 'Pre-LN linear branch', 'L': 200, 'dim': 32, 'null_dirs_min': 0, 'null_dirs_max': 0, 'top_exp': 0.01965361048081135, 'bottom_nonnull_exp': -0.029755793794159813, 'spread_exp': 0.04940940427497116, 'log10_cond_nonnull': 4.291646326149384, 'std_exp': 0.012607226011293155}
+{'arch': 'BN plain', 'L': 10, 'dim': 256, 'null_dirs_min': 133, 'null_dirs_max': 154, 'top_exp': 0.38601574260908456, 'bottom_nonnull_exp': -1.178161385966576, 'spread_exp': 1.5641771285756607, 'log10_cond_nonnull': 6.793134956596826, 'std_exp': 0.39890762880499386}
+{'arch': 'BN plain', 'L': 50, 'dim': 256, 'null_dirs_min': 139, 'null_dirs_max': 149, 'top_exp': 0.28083123017116485, 'bottom_nonnull_exp': -1.397750203112905, 'spread_exp': 1.67858143328407, 'log10_cond_nonnull': 36.449932695026135, 'std_exp': 0.43074442783382566}
+{'arch': 'BN plain', 'L': 200, 'dim': 256, 'null_dirs_min': 142, 'null_dirs_max': 162, 'top_exp': 0.24934222519366175, 'bottom_nonnull_exp': -0.887223041107332, 'spread_exp': 1.1365652663009937, 'log10_cond_nonnull': 98.72080469548429, 'std_exp': 0.30756033244943987}
+{'arch': 'BN residual', 'L': 10, 'dim': 256, 'null_dirs_min': 0, 'null_dirs_max': 0, 'top_exp': 0.268677223514142, 'bottom_nonnull_exp': -0.6357342040049984, 'spread_exp': 0.9044114275191404, 'log10_cond_nonnull': 3.927808923418054, 'std_exp': 0.15710917590368514}
+{'arch': 'BN residual', 'L': 50, 'dim': 256, 'null_dirs_min': 0, 'null_dirs_max': 0, 'top_exp': 0.10212092543998796, 'bottom_nonnull_exp': -0.15899036354437682, 'spread_exp': 0.26111128898436475, 'log10_cond_nonnull': 5.669959598427748, 'std_exp': 0.04448642458716478}
+{'arch': 'BN residual', 'L': 200, 'dim': 256, 'null_dirs_min': 0, 'null_dirs_max': 0, 'top_exp': 0.034405681726563754, 'bottom_nonnull_exp': -0.049887472883622955, 'spread_exp': 0.0842931546101867, 'log10_cond_nonnull': 7.321610381884348, 'std_exp': 0.013258544388784677}
+{'sigma_w2': 0.5, 'q_star': 6.4566450893060326e-15, 'chi1': 0.49999999999999367, 'half_log_chi1': -0.34657359027997897, 'rate_mean': -0.3458332581008547, 'rate_p10': -0.34806140464288704, 'rate_p90': -0.34220065582446824}
+{'sigma_w2': 0.7, 'q_star': 2.0184916740442365e-14, 'chi1': 0.6999999999999719, 'half_log_chi1': -0.1783374719693863, 'rate_mean': -0.17822154861623454, 'rate_p10': -0.18030794137732561, 'rate_p90': -0.17622726296896607}
 {'sigma_w2': 0.8, 'q_star': 3.923361066347088e-14, 'chi1': 0.7999999999999373, 'half_log_chi1': -0.11157177565714406, 'rate_mean': -0.11247384849468903, 'rate_p10': -0.11456913723154347, 'rate_p90': -0.11017351569864045}
-{'sigma_w2': 0.9, 'q_star': 8.839935704605014e-14, 'chi1': 0.8999999999998411, 'half_log_chi1': -0.0526802578290014, 'rate_mean': -0.05640584689874349, 'rate_p10': -0.05969246508204437, 'rate_p90': -0.05273638580899976}
-{'sigma_w2': 1.0, 'q_star': 0.0002503268600511972, 'chi1': 0.9994997844338057, 'half_log_chi1': -0.00025017035786842773, 'rate_mean': -0.01800717105475575, 'rate_p10': -0.019965563324985253, 'rate_p90': -0.015208367764658415}
-{'sigma_w2': 1.1, 'q_star': 0.05190793211827568, 'chi1': 1.0027488668247393, 'half_log_chi1': 0.001372547799905898, 'rate_mean': -0.0014059760304115571, 'rate_p10': -0.003432645107248372, 'rate_p90': 0.0007281201372646224}
-{'sigma_w2': 1.25, 'q_star': 0.13568873144856772, 'chi1': 1.013649960466182, 'half_log_chi1': 0.006778819465308366, 'rate_mean': 0.007192182720639933, 'rate_p10': 0.004718283055994129, 'rate_p90': 0.010682976345217785}
-{'sigma_w2': 1.5, 'q_star': 0.28689422938000936, 'chi1': 1.0405675650325048, 'half_log_chi1': 0.01988314995096907, 'rate_mean': 0.020887737064137962, 'rate_p10': 0.019003349151755333, 'rate_p90': 0.02271094532711105}
-{'sigma_w2': 2.0, 'q_star': 0.617964769768541, 'chi1': 1.1055288204400149, 'half_log_chi1': 0.050161895512655395, 'rate_mean': 0.05120384091645204, 'rate_p10': 0.04888734141433268, 'rate_p90': 0.0531078119015787}
-{'sigma_w2': 3.0, 'q_star': 1.345393223901886, 'chi1': 1.238797182780308, 'half_log_chi1': 0.10707044748108391, 'rate_mean': 0.10784150840037139, 'rate_p10': 0.10661720705212727, 'rate_p90': 0.10939033273256517}
-{'sigma_w2': 4.0, 'q_star': 2.1214733936983663, 'chi1': 1.3626768363389075, 'half_log_chi1': 0.154725513636079, 'rate_mean': 0.1553409545887475, 'rate_p10': 0.15425881877854, 'rate_p90': 0.15713994478076743}
+{'sigma_w2': 0.9, 'q_star': 8.839935704605014e-14, 'chi1': 0.8999999999998411, 'half_log_chi1': -0.0526802578290014, 'rate_mean': -0.05640584689874349, 'rate_p10': -0.05969246508204437, 'rate_p90': -0.05273638580899975}
+{'sigma_w2': 1.0, 'q_star': 0.0002503268600511972, 'chi1': 0.9994997844338057, 'half_log_chi1': -0.00025017035786842773, 'rate_mean': -0.01800717105475575, 'rate_p10': -0.019965563324985246, 'rate_p90': -0.015208367764658424}
+{'sigma_w2': 1.1, 'q_star': 0.05190793211827568, 'chi1': 1.0027488668247393, 'half_log_chi1': 0.001372547799905898, 'rate_mean': -0.0014059760304115571, 'rate_p10': -0.003432645107248373, 'rate_p90': 0.0007281201372646254}
+{'sigma_w2': 1.25, 'q_star': 0.13568873144856772, 'chi1': 1.013649960466182, 'half_log_chi1': 0.006778819465308366, 'rate_mean': 0.007192182720639933, 'rate_p10': 0.004718283055994126, 'rate_p90': 0.010682976345217806}
+{'sigma_w2': 1.5, 'q_star': 0.28689422938000936, 'chi1': 1.0405675650325048, 'half_log_chi1': 0.01988314995096907, 'rate_mean': 0.020887737064137962, 'rate_p10': 0.019003349151755323, 'rate_p90': 0.02271094532711106}
+{'sigma_w2': 2.0, 'q_star': 0.617964769768541, 'chi1': 1.1055288204400149, 'half_log_chi1': 0.050161895512655395, 'rate_mean': 0.051203840916452026, 'rate_p10': 0.04888734141433267, 'rate_p90': 0.05310781190157878}
+{'sigma_w2': 3.0, 'q_star': 1.345393223901886, 'chi1': 1.238797182780308, 'half_log_chi1': 0.10707044748108391, 'rate_mean': 0.10784150840037135, 'rate_p10': 0.10661720705212752, 'rate_p90': 0.10939033273256504}
+{'sigma_w2': 4.0, 'q_star': 2.1214733936983663, 'chi1': 1.3626768363389075, 'half_log_chi1': 0.154725513636079, 'rate_mean': 0.1553409545887498, 'rate_p10': 0.15425881877854433, 'rate_p90': 0.15713994478078472}

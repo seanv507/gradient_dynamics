@@ -35,6 +35,7 @@ ARCHS = {
     "residual const c=1": lambda n, L, **k: nets.residual_linear(n, L, 1.0, "const", **k),
     "residual 1/L c=1": lambda n, L, **k: nets.residual_linear(n, L, 1.0, "1/L", **k),
     "Pre-LN residual": lambda n, L, **k: nets.preln_block(n, L, 2.0, **k),
+    "Pre-LN linear branch": lambda n, L, **k: nets.preln_block(n, L, 1.0, branch="linear", **k),
     "BN plain": lambda n, L, **k: nets.bn_block(n, L, 2.0, residual=False, **k),
     "BN residual": lambda n, L, **k: nets.bn_block(n, L, 2.0, residual=True, **k),
 }
@@ -186,12 +187,15 @@ def main():
 
     # Pre-LN stream / branch statistics
     pre_rows = []
-    if "Pre-LN residual" in names:
+    for arch, branch in (("Pre-LN residual", "ReLU"), ("Pre-LN linear branch", "linear")):
+        if arch not in names:
+            continue
         for L in a.Ls:
-            ex = EX[("Pre-LN residual", L)]
+            ex = EX[(arch, L)]
             ms, cv, r = (ex[k].mean(0) for k in ("stream_ms", "stream_centred_var", "branch_over_stream"))
-            pre_rows.append(utils.table(dict(L=L), layer=np.arange(1, L + 1), stream_ms_before=ms[:L],
+            pre_rows.append(utils.table(dict(branch=branch, L=L), layer=np.arange(1, L + 1), stream_ms_before=ms[:L],
                                         stream_centred_var_before=cv[:L], branch_over_stream=r[:L]))
+    if pre_rows:
         utils.write_csv(out / "preln_stream.csv", pre_rows)
 
     figures.plot_exp05(out)

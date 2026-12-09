@@ -34,6 +34,7 @@ A datacenter GPU with full float64 throughput (A100/H100) would be the way to sp
   - Uses the linear loss mean_b ⟨y_b, f(x_b)⟩ with random y, so that ∂L/∂h_l = J_{>l}ᵀ y / B isolates the Jacobian. With squared loss, the f-dependent part of the error moves in the opposite direction and partly cancels.
   - Records activation gradients ‖∂L/∂h_l‖ as well as weight gradients; see the finding below.
   - Adds off-critical linear (σ² = 0.9, 1.1) and ReLU (σ² = 1.8, 2.2) nets.
+  - Adds a Pre-LN block with a zero-mean branch, x + W·LN(x), next to the planned LN → linear → ReLU branch. On the rerun every other result reproduced to within 2e-5 (log10 units) except BN plain at L = 200, whose first/last ratio moved from 10^16.16 to 10^16.22: floating-point summation order, amplified through a 10^16 explosion.
 - Exp 6: adds an exact finite-L prediction (B) next to the document's (A), and a correlated-input BatchNorm study.
 
 ## Results
@@ -107,12 +108,15 @@ Results against the document's claims:
   - Every plain net, including tanh at criticality, has a badly conditioned end-to-end Jacobian: log10 s_max/s_min ≈ 200 at L = 200, width 32. ReLU nets lose 23–26 of 32 directions exactly.
 - **BN plain nets explode at init; BN with skips does not.** Confirmed. BN plain has a first/last gradient ratio of 10^0.8, 10^4.1 and 10^16.4 at L = 10, 50, 200: exponential, about 0.08 decades per layer.
   - In squared norm that is a factor of 1.46 per layer (activation gradients between L = 50 and L = 200). Yang et al.'s mean-field rate for ReLU(BN(W h)) layers at batch 128 is 1.48, falling to π/(π−1) ≈ 1.47 for large batches. I evaluated their Theorem 3.10 with the arccosine kernel normalised to J₁(1) = 1; that normalisation is my reading of the paper, not checked against their code. BN residual has 10^0.4, 10^0.9 and 10^1.6, i.e. sub-exponential, with a well-conditioned Jacobian (log10 cond 7 at L = 200).
-- **Pre-LN stream norm grows roughly like the layer index, so block l contributes about 1/√l.** Only partly confirmed with the block in the plan (LN → linear → ReLU).
+- **Pre-LN stream norm grows roughly like the layer index, so block l contributes about 1/√l.** Confirmed for a zero-mean branch; with the block in the plan (LN → linear → ReLU) it falls like 1/l instead.
   - The *centred* stream variance grows ∝ l (log-log slope 0.99), as claimed.
   - The raw stream mean-square grows ∝ l² (slope 1.99), because every ReLU branch adds a positive mean along the all-ones direction.
   - So the measured ‖branch_l‖/‖stream_l‖ falls like **1/l** (slope −1.00), not 1/√l.
 
-  This depends on the branch ending in a ReLU. A transformer-style branch ending in a linear layer would not add a mean.
+  - With a zero-mean branch, x + W·LN(x) at σ² = 1 (same added variance per block, added after the first run), the claim holds exactly: mean square and centred variance both grow with slope 1.00 (stream mean square 49.8 at l = 50, 199 at l = 200), and ‖branch_l‖/‖stream_l‖ has slope −0.50, within 1.4% of 1/√l at every layer (0.142 against 0.141 at l = 50, 0.071 against 0.071 at l = 200).
+  - The two branches give similar gradient flow at init: first/last activation-gradient ratio 10^1.5 (ReLU) and 10^1.2 (linear) at L = 200.
+
+  So the difference comes from the ReLU's mean. A transformer-style branch ending in a linear layer behaves like the zero-mean case.
 
 ### Exp 6: normalization and the linear Lyapunov spectrum (`results/exp06/`)
 

@@ -61,7 +61,7 @@ Claim (Saxe, McClelland, Ganguli): with whitened inputs and balanced aligned ini
 
 Purpose: see where the linear picture holds and where it breaks.
 
-- Architectures (width n = 256, depth L in {10, 50, 200}): plain linear; plain ReLU with He init; plain tanh at sigma_w^2 in {0.8, 1.0, 1.5, 3.0} (ordered through chaotic); residual with constant and with 1 / L branch scaling; Pre-LN residual block (LN then linear then ReLU on the branch); BN-style block with batch statistics (batch size 128).
+- Architectures (width n = 256, depth L in {10, 50, 200}): plain linear; plain ReLU with He init; plain tanh at sigma_w^2 in {0.8, 1.0, 1.5, 3.0} (ordered through chaotic); residual with constant and with 1 / L branch scaling; Pre-LN residual block (LN then linear then ReLU on the branch), and, added after the first run, the same block with a zero-mean branch (LN then linear, sigma^2 = 1); BN-style block with batch statistics (batch size 128).
 - Measure at init, for a random batch and a simple scalar loss: gradient norm per layer, ratio of first-layer to last-layer gradient norm, and the Jacobian singular value spread (reuse the Lyapunov routine on the batch Jacobian for a small width).
 - Plots: per-layer gradient norm versus layer index for each architecture on a log axis; first/last gradient ratio versus L.
 - Checks against the document's claims:
@@ -69,7 +69,7 @@ Purpose: see where the linear picture holds and where it breaks.
   - tanh shows the order/chaos transition near chi_1 = sigma_w^2 * E[phi'(sqrt(q*) z)^2] = 1 (compute chi_1 numerically with Gauss-Hermite quadrature and overlay the transition);
   - BN plain nets show gradient explosion at init (Yang et al.: per layer the squared gradient norm grows by (B - 2) / (B - 3) for linear nets with batch size B, and by a factor falling to pi / (pi - 1) for ReLU as B grows; compare the measured rate), and BN with skips does not (De and Smith; Yang et al. analyse only nets without skips);
   - in Pre-LN the stream norm grows roughly like layer index, so block l's relative contribution falls like 1 / sqrt(l); measure the ratio of branch norm to stream norm per layer.
-    - Finding: this holds only for a zero-mean branch. With the branch above (ending in ReLU), the centred stream variance grows like l, but the positive branch means add coherently, so the squared norm grows like l^2 and the relative contribution falls like 1 / l (log-log slopes 0.99, 1.99, -1.00). The notes (section 4) now say so.
+    - Finding: this holds only for a zero-mean branch. With the branch above (ending in ReLU), the centred stream variance grows like l, but the positive branch means add coherently, so the squared norm grows like l^2 and the relative contribution falls like 1 / l (log-log slopes 0.99, 1.99, -1.00). With the zero-mean linear branch the claim holds as stated: squared norm slope 1.00, relative contribution slope -0.50, within 1.4% of 1 / sqrt(l) at every layer. The notes (section 4) now say so.
 
 ## Experiment 6: normalization on the linear Lyapunov spectrum
 
