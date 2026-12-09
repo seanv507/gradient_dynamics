@@ -69,10 +69,13 @@ Purpose: see where the linear picture holds and where it breaks.
   - tanh shows the order/chaos transition near chi_1 = sigma_w^2 * E[phi'(sqrt(q*) z)^2] = 1 (compute chi_1 numerically with Gauss-Hermite quadrature and overlay the transition);
   - BN plain nets show gradient explosion at init (Yang et al.: per layer the squared gradient norm grows by (B - 2) / (B - 3) for linear nets with batch size B, and by a factor falling to pi / (pi - 1) for ReLU as B grows; compare the measured rate), and BN with skips does not (De and Smith; Yang et al. analyse only nets without skips);
   - in Pre-LN the stream norm grows roughly like layer index, so block l's relative contribution falls like 1 / sqrt(l); measure the ratio of branch norm to stream norm per layer.
+    - Finding: this holds only for a zero-mean branch. With the branch above (ending in ReLU), the centred stream variance grows like l, but the positive branch means add coherently, so the squared norm grows like l^2 and the relative contribution falls like 1 / l (log-log slopes 0.99, 1.99, -1.00). The notes (section 4) now say so.
 
 ## Experiment 6: normalization on the linear Lyapunov spectrum
 
 Claim: scalar normalization subtracts the common drift but leaves the differences lambda_i - lambda_j unchanged, so the normalized Jacobian has exponents lambda_i - lambda_1 <= 0 and contracts in every non-radial direction.
+
+- Finding: that form holds only as L -> infinity. At finite L the normalized exponents are lambda_{k+1} - (1/L) log||J x||, using the drift actually realised (RMS error 0.0008 at L = 200, against 0.015 for lambda_{k+1} - lambda_1). At L < n that drift is below lambda_1, and the top normalized exponent is positive in every draw (+0.044 at L = 50, +0.012 at L = 200). The notes (section 4) now say so.
 
 - Compare plain Gaussian linear products with x -> W x / ||W x|| (and with mean subtraction as in LayerNorm) at n = 256, L up to 200.
 - Measure the Lyapunov spectrum of the normalized Jacobian and the effective rank of the representation of a batch of 64 random inputs versus depth (rank collapse).
