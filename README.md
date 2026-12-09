@@ -62,7 +62,7 @@ Figures: `exp02_variance_vs_L_over_n.png` and a log-log version. Fits: `fits.csv
 
 The claim holds. Var[log‖Jx‖²] collapses onto a single line in L/n for all widths. The fitted slope through the origin is **2.06** (bootstrap 10–90%: 2.01–2.10) for linear σ² = 1. The exact per-layer value is n·ψ′(n/2) = 2 + O(1/n).
 
-For ReLU with He init the same L/n collapse holds, but the slope is **5.34** (5.23–5.46), not 2. This matches Hanin–Rolnick's 5·Σ1/n_l, plus a small finite-n excess that is largest at n = 32. So "the same Σ1/n structure" holds, with a different constant.
+For ReLU with He init the same L/n collapse holds, but the slope is **5.34** (5.23–5.46), not 2. This matches Hanin–Rolnick's 5·Σ1/n_l, plus a small finite-n excess that is largest at n = 32. So the Σ1/n_l dependence (Hanin 2018; Hanin–Rolnick) holds for ReLU, with a different constant.
 
 ### Exp 3: residual connections and depth scaling (`results/exp03/`)
 
@@ -103,7 +103,8 @@ Results against the document's claims:
 - **tanh order/chaos transition near χ₁ = 1.** Confirmed. The measured backward growth rate of ‖∂L/∂h_l‖ per layer matches ½ log χ₁(q*) from Gauss–Hermite quadrature across σ_w² from 0.5 to 4 (e.g. −0.346 against −0.347 at 0.5; 0.155 against 0.155 at 4).
   - The exception is σ_w² = 1 exactly: −0.018 against about 0. With σ_b = 0, the variance q_l decays as a power law there, so gradients decay sub-exponentially rather than not at all.
   - Every plain net, including tanh at criticality, has a badly conditioned end-to-end Jacobian: log10 s_max/s_min ≈ 200 at L = 200, width 32. ReLU nets lose 23–26 of 32 directions exactly.
-- **BN plain nets explode at init; BN with skips does not.** Confirmed. BN plain has a first/last gradient ratio of 10^0.8, 10^4.1 and 10^16.4 at L = 10, 50, 200: exponential, about 0.08 decades per layer. BN residual has 10^0.4, 10^0.9 and 10^1.6, i.e. sub-exponential, with a well-conditioned Jacobian (log10 cond 7 at L = 200).
+- **BN plain nets explode at init; BN with skips does not.** Confirmed. BN plain has a first/last gradient ratio of 10^0.8, 10^4.1 and 10^16.4 at L = 10, 50, 200: exponential, about 0.08 decades per layer.
+  - In squared norm that is a factor of 1.46 per layer (activation gradients between L = 50 and L = 200). Yang et al.'s mean-field rate for ReLU(BN(W h)) layers at batch 128 is 1.48, falling to π/(π−1) ≈ 1.47 for large batches. I evaluated their Theorem 3.10 with the arccosine kernel normalised to J₁(1) = 1; that normalisation is my reading of the paper, not checked against their code. BN residual has 10^0.4, 10^0.9 and 10^1.6, i.e. sub-exponential, with a well-conditioned Jacobian (log10 cond 7 at L = 200).
 - **Pre-LN stream norm grows roughly like the layer index, so block l contributes about 1/√l.** Only partly confirmed with the block in the plan (LN → linear → ReLU).
   - The *centred* stream variance grows ∝ l (log-log slope 0.99), as claimed.
   - The raw stream mean-square grows ∝ l² (slope 1.99), because every ReLU branch adds a positive mean along the all-ones direction.
@@ -126,7 +127,14 @@ As a consequence, the top normalized exponent is **positive** in 20 of 20 inits 
 
 **Rank collapse.** Plain, scalar-norm and LayerNorm nets collapse at the same rate. Mean |cos| between samples rises from 0.05 to 0.57–0.59 at n = 256, L = 200, and to 0.80–0.83 at n = 64. The collapse is slow at large width because the top exponent gap λ₁ − λ₂ is O(1/n).
 
-**BatchNorm.** BN across the batch stops the collapse at a stationary state: effective rank about 26 of 64, |cos| ≈ 0.18 at n = 256. That state is not orthogonal. From i.i.d. inputs, BN *raises* |cos| from 0.05 to 0.18. From strongly correlated inputs (|cos| 0.96), BN brings |cos| down to the same 0.18, while the plain net stays at 0.96. So "BN moves the Gram toward orthogonality" is right in the sense of pulling toward a fixed, much less correlated Gram matrix from any start, but the fixed point is partial decorrelation.
+**BatchNorm.** BN across the batch (64 samples) stops the collapse at a stationary state that does not depend on the inputs. From i.i.d. inputs and from strongly correlated ones (|cos| 0.96) it reaches the same point, while the plain net stays at 0.96:
+
+| n | effective rank (of 64) | mean \|cos\| | \|cos\| of independent vectors |
+|---|---|---|---|
+| 64 | 11.7 | 0.28 | 0.10 |
+| 256 | 25.9 | 0.18 | 0.05 |
+
+The state is not orthogonal: from i.i.d. inputs BN *raises* |cos| above its starting value. This agrees with Daneshmand, Joudaki and Bach (2021), who prove orthogonalization only up to a deviation inversely proportional to width, and the remaining correlation here does fall as n grows. Their deviation measure differs from mean |cos|, so the rate of that fall is not tested here. So "BN moves the Gram toward orthogonality" holds as a pull toward a fixed, much less correlated Gram matrix from any start; at finite width the fixed point is only partly decorrelated.
 
 ## Tests
 

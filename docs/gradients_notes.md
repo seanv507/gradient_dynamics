@@ -11,8 +11,8 @@ Backprop through L layers multiplies Jacobians, J = J\_L ⋯ J\_1. For a linear 
 For i.i.d. Gaussian W\_l with entry variance σ²/n:
 
 - **Drift.** The log-norm of a vector is a random walk with drift L log σ² and fluctuations of order √(L/n). The critical scale is σ² = 1 (He init is 2 for ReLU).
-- **Spectrum.** For L ≪ n at criticality, the Lyapunov exponent at quantile α = i/n is ½ log(1−α) (Newman; Akemann–Burda–Kieburg). A fixed fraction α of directions of J has squared singular value about (1−α)^L, so all but an O(1/L) fraction are exponentially contracted. Gaussian init is not dynamically isometric. Orthogonal init has λ\_i = 0 exactly, which is the basis for Saxe's recommendation.
-- **Finite width.** Even with the scale matched, the ratio L/n controls the log-normal spread of gradient norms. Hanin–Rolnick find the same Σ 1/n\_l structure for ReLU nets. Depth alone is not the problem; depth relative to width is.
+- **Spectrum.** At criticality and large n, the Lyapunov exponent at quantile α = i/n is ½ log(1−α). This is the large-n limit of Newman's exact finite-n exponents, the "triangle law" of Isopi and Newman. For a finite product it describes (1/L) log s\_i(J) once L is large; at small L the shape is visibly different. When L ≳ n, Newman's exact finite-n exponents apply instead, and Akemann–Burda–Kieburg show each exponent is then approximately Gaussian. A fixed fraction α of directions of J has squared singular value about (1−α)^L, so all but an O(1/L) fraction are exponentially contracted. Gaussian init is not dynamically isometric. Orthogonal init has λ\_i = 0 exactly, which is the basis for Saxe's recommendation.
+- **Finite width.** Even with the scale matched, the ratio L/n controls the log-normal spread of gradient norms. For ReLU nets, Hanin shows the variance of the squared Jacobian entries is exponential in Σ 1/n\_l, and Hanin–Rolnick show the same sum controls the spread of activation sizes. Depth alone is not the problem; depth relative to width is.
 
 ```latex
 \mathbb{E}\,\log\frac{\|Wx\|^2}{\|x\|^2} = \log\sigma^2 - \frac1n + O(n^{-2}), \qquad \mathrm{Var}\,\log\frac{\|Wx\|^2}{\|x\|^2} \approx \frac2n
@@ -34,7 +34,7 @@ With whitened inputs and input-output correlation Σ^{yx} = U S Vᵀ, balanced a
 - **N ≥ 3.** The origin is a degenerate saddle of order N, and the escape time scales like u₀^{−(N−2)/N}, polynomial in 1/u₀. With per-layer init scale ε < 1, u₀ = ε^N and the plateau grows like ε^{−(N−2)}, exponentially in depth. This is the vanishing gradient in exact form.
 - **Scale O(1) per layer.** There is no plateau, and the prefactor N even speeds learning up. This is Saxe's depth-independent learning-time regime.
 - **Explosion.** It shows up in the Hessian at the optimum. For s = 1 the top Hessian eigenvalue is N, so the stable learning rate scales like 1/N.
-- **Conservation law.** Gradient flow conserves W\_{l+1}ᵀ W\_{l+1} − W\_l W\_lᵀ (Arora–Cohen–Hu–Luo; Du–Hu–Lee). This is why the init scale never "forgets" itself.
+- **Conservation law.** Gradient flow conserves W\_{l+1}ᵀ W\_{l+1} − W\_l W\_lᵀ (Arora–Cohen–Hazan; Du–Hu–Lee). This is why the init scale never "forgets" itself.
 
 ## 3. Residual connections
 
@@ -42,9 +42,9 @@ In a linear residual net the Jacobian is the product of (I + A\_l) over layers. 
 
 - E‖Jx‖² = (1 + α²)^L ‖x‖², which explodes for constant α.
 - With α² = c/L this tends to e^c, and the log-variance is about 4c/n, independent of depth.
-- With 1/√L scaling the product converges, as L → ∞, to a matrix Brownian motion on GL\_n, a well-defined limit (Hanin–Nica; Li–Nica–Roy, "The future is log-Gaussian"). With 1/L scaling you get a neural ODE.
+- With 1/√L scaling the depth limit is a stochastic differential equation driven by a matrix Brownian motion, a well-defined limit (Marion et al.). For i.i.d. initialization, 1/√L is the only scaling that neither blows up nor collapses to the identity. When depth and width grow together, norms are log-Gaussian with parameters set by L/n: Hanin–Nica for plain ReLU nets, Li–Nica–Roy ("The future is log-Gaussian") for ReLU ResNets. With 1/L scaling you get a neural ODE.
 
-There is also a landscape result. Hardt and Ma showed that for linear residual nets, every critical point with ‖A\_l‖ < 1 is a global minimum. Plain deep linear nets have saddles but no bad local minima (Kawaguchi), so the identity removes even the saddles near the origin.
+There is also a landscape result. Hardt and Ma showed that for linear residual nets, every critical point with max\_l ‖A\_l‖ ≤ τ, for any fixed τ < 1, is a global minimum. They also show a global minimum exists with ‖A\_l‖ = O(1/L). Plain deep linear nets have saddles but no bad local minima (Kawaguchi), so the identity removes even the saddles near the origin.
 
 ## 4. LayerNorm and BatchNorm
 
@@ -57,9 +57,9 @@ In the linear picture, a scalar normalization subtracts the common drift from th
 
 How BN behaves in training depends on the architecture:
 
-- **BN alone.** Yang et al. (2019, mean-field BN) show that BN in deep plain networks causes exponential gradient explosion at init, and that residual connections tame it.
-- **BN with skips.** De and Smith show BN biases residual blocks toward the identity: the stream's variance grows with depth while each branch is normalized. Pre-LN transformers work the same way. Stream variance grows roughly like l, so block l's relative contribution is about 1/√l. This is an automatic version of the c/L residual scaling above, and recent work argues it makes the deepest layers nearly redundant ("curse of depth").
-- **Optimization benefit.** Santurkar et al. argue BN smooths the loss landscape rather than fixing covariate shift. Daneshmand et al. show BN orthogonalizes representations across samples in random nets, which counters the rank collapse a linear net develops.
+- **BN alone.** Yang et al. (2019, mean-field BN) show that BN in deep plain networks causes exponential gradient explosion at init. No choice of weight variance or nonlinearity removes it. Per layer, the squared gradient norm grows by (B−2)/(B−3) for a linear network with batch size B, the smallest rate possible, and by a factor that falls to π/(π−1) ≈ 1.47 for ReLU as B → ∞. They analyse only networks without skip connections. That skips tame the explosion is the next point.
+- **BN with skips.** De and Smith show BN biases residual blocks toward the identity: the stream's variance grows with depth while each branch is normalized. Pre-LN transformers work the same way. Stream variance grows roughly like l, so block l's relative contribution is about 1/√l. This is an automatic version of the c/L residual scaling above, and recent work argues it makes the deepest layers nearly redundant ("curse of depth", Sun et al.).
+- **Optimization benefit.** Santurkar et al. argue BN smooths the loss landscape rather than fixing covariate shift. Daneshmand et al. show BN avoids the rank collapse a linear net develops (2020). They also show it orthogonalizes representations across samples in random nets, up to a deviation inversely proportional to width (2021).
 
 ## 5. Where deep linear nets stop being enough
 
@@ -73,15 +73,28 @@ How BN behaves in training depends on the architecture:
 
 ## Sources
 
-References are named from memory, not looked up. Check Yang et al. before citing a specific explosion rate.
+References checked against the papers on 9 Dec 2026, except Saxe et al. and Furstenberg–Kesten/Oseledets, which were not looked up.
 
-- Saxe, McClelland, Ganguli (2014), exact solutions to the nonlinear dynamics of learning in deep linear networks
-- Arora, Cohen, Hu, Luo (2019); Du, Hu, Lee (2018), balancedness and implicit acceleration
-- Hardt, Ma (2017), identity matters in deep learning; Kawaguchi (2016), deep learning without poor local minima
-- Veit, Wilber, Belongie (2016), residual networks behave like ensembles of shallow networks
-- Hanin, Rolnick (2018), how to start training; Hanin, Nica (2020), products of many large random matrices
-- Li, Nica, Roy (2021), the future is log-Gaussian: ResNets in the infinite depth-and-width limit
-- Pennington, Schoenholz, Ganguli (2017, 2018), dynamical isometry and resurrecting the sigmoid
-- Poole et al. (2016); Schoenholz et al. (2017), mean-field theory of deep networks
-- Yang et al. (2019), a mean field theory of batch normalization; De, Smith (2020), BN biases residual blocks toward identity
-- Santurkar et al. (2018); Daneshmand et al. (2021); Arora, Li, Lyu (2019); van Laarhoven (2017), normalization and optimization
+- Furstenberg, Kesten (1960); Oseledets (1968), limit theorems for products of random matrices
+- Newman (1986), the distribution of Lyapunov exponents: exact results for random matrices (Comm. Math. Phys. 103)
+- Isopi, Newman (1992), the triangle law for Lyapunov exponents of large random matrices (Comm. Math. Phys. 143)
+- Akemann, Burda, Kieburg (2014), universal distribution of Lyapunov exponents for products of Ginibre matrices (J. Phys. A)
+- Saxe, McClelland, Ganguli (2014), exact solutions to the nonlinear dynamics of learning in deep linear neural networks
+- Arora, Cohen, Hazan (2018), on the optimization of deep networks: implicit acceleration by overparameterization (ICML)
+- Du, Hu, Lee (2018), algorithmic regularization in learning deep homogeneous models: layers are automatically balanced (NeurIPS)
+- Hardt, Ma (2017), identity matters in deep learning (ICLR); Kawaguchi (2016), deep learning without poor local minima (NeurIPS)
+- Veit, Wilber, Belongie (2016), residual networks behave like ensembles of relatively shallow networks (NeurIPS)
+- Hanin (2018), which neural net architectures give rise to exploding and vanishing gradients? (NeurIPS)
+- Hanin, Rolnick (2018), how to start training: the effect of initialization and architecture (NeurIPS)
+- Hanin, Nica (2020), products of many large random matrices and gradients in deep neural networks (Comm. Math. Phys.)
+- Li, Nica, Roy (2021), the future is log-Gaussian: ResNets and their infinite-depth-and-width limit at initialization (NeurIPS)
+- Marion, Fermanian, Biau, Vert (2022; JMLR 2025), scaling ResNets in the large-depth regime
+- Pennington, Schoenholz, Ganguli (2017), resurrecting the sigmoid in deep learning through dynamical isometry (NeurIPS); (2018), the emergence of spectral universality in deep networks (AISTATS)
+- Poole et al. (2016), exponential expressivity in deep neural networks through transient chaos; Schoenholz et al. (2017), deep information propagation
+- Yang, Pennington, Rao, Sohl-Dickstein, Schoenholz (2019), a mean field theory of batch normalization (ICLR)
+- De, Smith (2020), batch normalization biases residual blocks towards the identity function in deep networks (NeurIPS)
+- Sun et al. (2025), the curse of depth in large language models (NeurIPS)
+- Santurkar, Tsipras, Ilyas, Madry (2018), how does batch normalization help optimization? (NeurIPS)
+- Daneshmand, Kohler, Bach, Hofmann, Lucchi (2020), batch normalization provably avoids rank collapse for randomly initialised deep networks (NeurIPS)
+- Daneshmand, Joudaki, Bach (2021), batch normalization orthogonalizes representations in deep random networks (NeurIPS)
+- Arora, Li, Lyu (2019), theoretical analysis of auto rate-tuning by batch normalization (ICLR); van Laarhoven (2017), L2 regularization versus batch and weight normalization
