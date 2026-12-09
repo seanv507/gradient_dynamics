@@ -3,6 +3,8 @@
 Numerical checks of the claims in `docs/gradients_notes.md`, following the plan in `EXPERIMENTS.md`.
 Shared code is in `src/gradlab/`, one script per experiment is in `experiments/`, and figures and CSVs are in `results/expNN/`.
 
+For a guided read, open [`notebooks/gradient_dynamics_walkthrough.ipynb`](notebooks/gradient_dynamics_walkthrough.ipynb). It goes through the notes section by section, spells out each derivation, runs small live checks, and puts each claim next to the experimental evidence, ending with a scorecard. Its tables are read from the CSVs in `results/`, so they follow any rerun. It runs in a few seconds with the `.venv` kernel (`uv pip install --python .venv/bin/python -e '.[notebook]'`).
+
 ## Setup and running
 
 ```bash

@@ -11,6 +11,7 @@ dependencies = ["numpy", "scipy", "torch", "polars", "altair>=5", "vl-convert-py
 
 [project.optional-dependencies]
 test = ["pytest"]
+notebook = ["ipykernel"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
